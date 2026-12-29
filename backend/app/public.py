@@ -16,7 +16,8 @@ async def demo_only(request, call_next):
         if not (request.method == "POST" and ALLOWED.fullmatch(path)
                 or request.method == "DELETE" and path == "/api/auth/guest"):
             return problem(403, "演示站仅开放临时会话与示例资料。")
-        size = request.headers.get("content-length", "")
+        # An empty HTTP/2 DELETE can arrive without Content-Length.
+        size = request.headers.get("content-length", "0" if request.method == "DELETE" else "")
         if not size.isdecimal() or len(size)>6 or int(size)>32768:
             return problem(413, "请使用小于 32 KiB 的请求。")
     response = await call_next(request)

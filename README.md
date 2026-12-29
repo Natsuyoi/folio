@@ -1,5 +1,9 @@
 # Folio · AI 知识工作台
 
+**[在线体验 Folio ↗](https://folio-knowledge-demo.onrender.com)** · 无需注册，点击「免登录体验」即可提问。
+
+试问「员工满三年享有多少天带薪年假？」并点击回答中的引用核对原文。演示站只读，休眠后首次打开可能需要等待。请勿输入敏感信息。
+
 [English](README_EN.md) · [部署与升级](docs/deploy.md) · [架构与评测](docs/architecture.md) · [版本记录](CHANGELOG.md) · [MIT](LICENSE)
 
 **从一个问题回到一段原文。** Folio 将文档管理、混合检索、可追溯的 Agent 工具与流式问答放在同一工作台。部署者配置模型，访客无需提供密钥。

@@ -1,5 +1,7 @@
 # Folio · Knowledge workspace
 
+**[Try the live demo ↗](https://folio-knowledge-demo.onrender.com)** · No sign-up required. Click **免登录体验** and try “员工满三年享有多少天带薪年假？” to inspect the cited source. The free instance may take a moment to wake up. Do not enter sensitive information.
+
 [中文](README.md) · [MIT](LICENSE)
 
 Chat with a personal document collection and follow numbered citations back to the source. The UI is in Chinese. Click **免登录体验** for an isolated guest library with four synthetic documents. Try “Folio 如何检索文档？” and open a source. Guest tokens expire after eight hours.

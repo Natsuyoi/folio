@@ -34,6 +34,11 @@ try {
   await p.locator(".kb-hit").first().waitFor();
   console.log("PASS reload, demo restrictions, lab");
 } finally {
-  if(headers)await p.request.delete(url+"/api/auth/guest",{headers});
-  await b.close();
+  try {
+    if(headers){
+      const res=await p.request.delete(url+"/api/auth/guest",{headers});
+      assert.equal(res.status(),204,"guest cleanup");
+      console.log("PASS guest cleanup",res.status());
+    }
+  } finally { await b.close(); }
 }
