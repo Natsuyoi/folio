@@ -15,7 +15,7 @@ from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarHTTP
 
 from .streaming import managed_stream, active
-from . import agent, rag, security, documents, showcase
+from . import agent, rag, security, documents, showcase, compare
 from .db import Base, DB, Chunk, Document, Library, Thread, Turn, User, engine
 from .security import user_id
 
@@ -60,6 +60,7 @@ async def lifespan(_app):
         engine.dispose()
 
 app = FastAPI(version="1.3.0",title="Folio · Knowledge API", lifespan=lifespan, docs_url="/api/docs",openapi_url="/api/openapi.json", redoc_url=None)
+app.include_router(compare.router)
 app.include_router(documents.router)
 app.include_router(showcase.router)
 origins = [s.strip() for s in os.getenv("CORS_ORIGINS","").split(",") if s.strip()]

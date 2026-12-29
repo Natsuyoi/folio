@@ -85,6 +85,8 @@
   padding: 38px 4vw;
   gap: 4vw;
 }
+.kb-frame.kb-single {display:block;max-width:1190px}
+.kb-single .kb-libs,.kb [hidden]{display:none!important}
 .kb-main {
   min-width: 0;
 }

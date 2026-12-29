@@ -1,0 +1,45 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+const b=await chromium.launch({executablePath:process.env.BROWSER_EXE});
+const p=await b.newPage({viewport:{width:1366,height:920}});
+const origin=process.env.FOLIO_ORIGIN||"http://127.0.0.1:18144";
+const button=name=>p.getByRole("button",{name}).first();
+let headers;
+try{
+ await p.goto(origin);
+ const g=p.waitForResponse(r=>r.url().endsWith("/auth/guest"));
+ await button(/免登录体验/).click();
+ headers={Authorization:"Bearer "+(await (await g).json()).token};
+ await p.locator(".doc").nth(8).waitFor();
+ await button(/文档对比/).click();
+ await p.locator(".cmp-list").waitFor();
+ assert.equal(await p.locator(".kb-libs").isVisible(),false);
+ await button("开始对比").click();
+ await button(/导出 Markdown/).waitFor();
+ assert.equal(await p.locator(".cmp-source").count(),11);
+ assert.equal(await p.locator(".cmp-missing").count(),1);
+ if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+".png",fullPage:true});
+ await p.getByLabel("隐藏相同项").check();
+ assert.equal(await p.locator(".cmp-line").count(),4);
+ await p.locator(".cmp-source").first().click();
+ await p.locator(".reader .hit").waitFor();
+ await button(/关闭 ×/).click();
+ const download=p.waitForEvent("download");
+ await button(/导出 Markdown/).click();
+ const text=await readFile(await (await download).path(),"utf8");
+ assert.ok(text.includes("质保期")&&text.includes("待核对")&&text.includes("片段"));
+ if(process.env.SHOT)await writeFile(process.env.SHOT+".md",text);
+ await p.setViewportSize({width:390,height:844});
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"-mobile.png",fullPage:true});
+ await button("重新选择").click();
+ await p.locator(".cmp-list input:checked").first().uncheck();
+ await button("开始对比").click();
+ await button(/导出 Markdown/).waitFor();
+ assert.equal(await p.locator(".cmp-header b").count(),3);
+ console.log("PASS compare 3 / 2, 11 source links, missing indicator, filter, source dialog, Markdown and 390px");
+}finally{
+ if(headers)await p.request.delete(origin+"/api/auth/guest",{headers});
+ await b.close();
+}

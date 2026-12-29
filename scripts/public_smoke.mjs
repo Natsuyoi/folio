@@ -10,9 +10,9 @@ try {
   const guest=p.waitForResponse(r=>r.url().endsWith("/auth/guest"));
   await btn(/免登录体验/).click();
   headers={Authorization:"Bearer "+(await (await guest).json()).token};
-  await p.locator(".doc").nth(5).waitFor();
+  await p.locator(".doc").nth(8).waitFor();
   assert.equal(await p.getByText("＋ 上传文档").count(),0);
-  console.log("PASS guest and 6 docs");
+  console.log("PASS guest and 9 docs");
   const stream=p.waitForResponse(r=>r.url().endsWith("/stream"));
   await btn(/Folio 如何检索文档/).click();
   const body=await (await stream).text();
@@ -22,7 +22,7 @@ try {
   await p.reload();
   await p.getByText("模型回答",{exact:true}).waitFor();
   await btn(/知识库管理/).click();
-  await p.locator(".kb-file").nth(5).waitFor();
+  await p.locator(".kb-file").nth(8).waitFor();
   const lib=new URL(p.url()).searchParams.get("library");
   assert.ok(lib);
   for(const path of ["auth/register","libraries/"+lib+"/documents"]){

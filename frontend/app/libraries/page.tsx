@@ -4,6 +4,7 @@ import Brand from "../../components/Brand";
 import { api, Auth, Lib, request } from "../../lib/api";
 import Files from "./Files";
 import Lab from "./Lab";
+import Compare from "./Compare";
 import "./library.css";
 
 const labels = {
@@ -44,6 +45,8 @@ export default function Libraries() {
       .then((items) => {
         setLibs(items);
         const wanted = new URLSearchParams(location.search).get("library");
+        if (new URLSearchParams(location.search).get("tab") === "compare")
+          setTab("compare");
         choose(items.find((x) => x.id === wanted)?.id || items[0]?.id || "");
         ready(true);
       })
@@ -106,7 +109,7 @@ export default function Libraries() {
           {auth.username}　·　{auth.guest ? "临时空间" : "私有空间"}
         </span>
       </header>
-      <div className="kb-frame">
+      <div className={auth.guest ? "kb-frame kb-single" : "kb-frame"}>
         <aside className="kb-libs">
           <div className="kb-row">
             <h2>我的知识库</h2>
@@ -170,6 +173,7 @@ export default function Libraries() {
               <div className="kb-tabs">
                 {[
                   ["files", "文档管理"],
+                  ["compare", "文档对比"],
                   ["lab", "检索测试"],
                 ].map(([key, label]) => (
                   <button
@@ -190,6 +194,13 @@ export default function Libraries() {
                   lid={id}
                   busy={busy}
                   lock={lock}
+                />
+              ) : tab === "compare" ? (
+                <Compare
+                  key={id}
+                  token={auth.token}
+                  lid={id}
+                  guest={auth.guest}
                 />
               ) : (
                 <Lab key={id} token={auth.token} lid={id} guest={auth.guest} />

@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from .main import app, problem
 
 ALLOWED = re.compile(
-    r"/api/(auth/guest|libraries/[a-f0-9]{32}/(threads|search|probe)|"
+    r"/api/(auth/guest|libraries/[a-f0-9]{32}/(threads|search|probe|compare)|"
     r"threads/[a-f0-9]{32}/stream|turns/[a-f0-9]{32}/stop)/?"
 )
 

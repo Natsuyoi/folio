@@ -6,7 +6,7 @@ Run `python scripts/benchmark.py retrieval.json` for a five-way offline retrieva
 
 [中文](README.md) · [MIT](LICENSE)
 
-Chat with a personal document collection and follow numbered citations back to the source. The UI is in Chinese. Click **免登录体验** for an isolated guest library with six synthetic documents. Try “Folio 如何检索文档？” and open a source. Guest tokens expire after eight hours.
+Chat with a personal document collection and follow numbered citations back to the source. The UI is in Chinese. Click **免登录体验** for an isolated guest library with nine synthetic documents. Try “Folio 如何检索文档？” and open a source. Guest tokens expire after eight hours.
 
 ![Folio](docs/home.png)
 

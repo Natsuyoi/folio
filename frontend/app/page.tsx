@@ -468,6 +468,7 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
             {l.name}
           </button>
         ))}
+        <button className="navitem" disabled={busy||!lid} onClick={()=>location.assign("/libraries?tab=compare&library="+lid)}>文档对比　↗</button>
         <div className="rail-label mt-7">会话历史</div>
         {threads.length ? (
           threads.map((t) => (
