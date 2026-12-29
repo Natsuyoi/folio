@@ -1,0 +1,14 @@
+**
+!backend/
+!backend/requirements.txt
+!backend/app/
+!backend/app/**
+!frontend/
+!frontend/**
+**/.env*
+**/__pycache__
+**/node_modules
+**/.next
+**/out
+**/*.tsbuildinfo
+**/*.sqlite*

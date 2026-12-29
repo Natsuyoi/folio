@@ -140,7 +140,11 @@ export default function Showcase({
             <a href={repo}>GitHub ↗</a>
           )}
         </div>
-        <button onClick={login}>登录 / 注册</button>
+        {process.env.NEXT_PUBLIC_DEMO === "true" ? (
+          cta
+        ) : (
+          <button onClick={login}>登录 / 注册</button>
+        )}
       </nav>
       <section className="sky">
         <div className="hero13">
@@ -164,7 +168,12 @@ export default function Showcase({
             {error ? (
               <p role="alert">{error}</p>
             ) : (
-              <aside>独立访客空间 · 内置 4 份资料 · 8 小时后过期</aside>
+              <aside>
+                独立访客空间 · 内置 4 份资料 ·{" "}
+                {process.env.NEXT_PUBLIC_DEMO === "true"
+                  ? "休眠后重置"
+                  : "8 小时后过期"}
+              </aside>
             )}
           </div>
           <Atlas />

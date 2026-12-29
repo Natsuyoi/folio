@@ -6,6 +6,8 @@ Chat with a personal document collection and follow numbered citations back to t
 
 ![Folio](docs/home.png)
 
+[Deploy a guest-only copy on Render](https://render.com/deploy?repo=https://github.com/Natsuyoi/folio). The single-container demo uses local hashing, read-only examples and ephemeral sessions. Set a restricted API key with a provider spending cap. Sleep and restarts reset both data and quotas. Use Compose below for persistence and uploads.
+
 ## Run
 
 Copy `.env.example` to `.env`. Generate a unique JWT_SECRET with `python -c "import secrets;print(secrets.token_urlsafe(48))"`. Keep all credentials out of version control. Set OPENAI_BASE_URL (including /v1), OPENAI_CHAT_MODEL and OPENAI_API_KEY on the server for real generation. The template runs with local hashing and an extractive fallback without API credentials.

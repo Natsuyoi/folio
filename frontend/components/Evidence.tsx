@@ -1,14 +1,16 @@
 import { Doc, Turn } from "../lib/api";
 export default function Evidence({
-  turn, guest,
+  turn,
+  guest,
   docs,
   read,
   upload,
   busy,
 }: {
-  turn?: Turn; guest?:boolean;
+  turn?: Turn;
+  guest?: boolean;
   docs: Doc[];
-  read: (id:string) => void;
+  read: (id: string) => void;
   upload: () => void;
   busy: boolean;
 }) {
@@ -29,9 +31,16 @@ export default function Evidence({
                 <b className="refnum">{i + 1}</b> {r.source}
               </summary>
               <small>
-                第 {r.page} 页 · 片段 {r.chunk} · {r.channels?.includes("vector") || !r.channels ? "余弦 "+r.score.toFixed(2) : "关键词命中"}{r.channels ? " · "+r.channels.join(" + ") : ""}
+                第 {r.page} 页 · 片段 {r.chunk} ·{" "}
+                {r.channels?.includes("vector") || !r.channels
+                  ? "余弦 " + r.score.toFixed(2)
+                  : "关键词命中"}
+                {r.channels ? " · " + r.channels.join(" + ") : ""}
               </small>
-              <p>{r.text}</p><button className="sourcebtn" onClick={()=>read(r.id)}>查看原文 ↗</button>
+              <p>{r.text}</p>
+              <button className="sourcebtn" onClick={() => read(r.id)}>
+                查看原文 ↗
+              </button>
             </details>
           ))
         ) : (
@@ -77,10 +86,18 @@ export default function Evidence({
             {d.error && <small>{d.error}</small>}
           </div>
         ))}
-        <button disabled={busy} className="upload" onClick={upload}>
-          ＋ 上传文档
-        </button>
-        <small>PDF / MD / TXT · {guest?'单份 2 MiB · 每日 2 份':'最大 4 MiB'}</small>
+        {process.env.NEXT_PUBLIC_DEMO === "true" ? (
+          <small>演示资料只读 · 休眠后重置</small>
+        ) : (
+          <>
+            <button disabled={busy} className="upload" onClick={upload}>
+              ＋ 上传文档
+            </button>
+            <small>
+              PDF / MD / TXT · {guest ? "单份 2 MiB · 每日 2 份" : "最大 4 MiB"}
+            </small>
+          </>
+        )}
       </section>
     </aside>
   );

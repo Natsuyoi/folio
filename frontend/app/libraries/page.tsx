@@ -147,7 +147,14 @@ export default function Libraries() {
                   <div className="eyebrow">FOLIO　/　LIBRARY</div>
                   <h1>{selected.name}</h1>
                 </div>
-                <div className="kb-actions">
+                <div
+                  className="kb-actions"
+                  style={
+                    process.env.NEXT_PUBLIC_DEMO === "true"
+                      ? { display: "none" }
+                      : undefined
+                  }
+                >
                   <button disabled={busy} onClick={() => show("rename")}>
                     重命名
                   </button>

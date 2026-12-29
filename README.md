@@ -6,6 +6,16 @@
 
 ![Folio 首页](docs/home.png)
 
+## 免费部署临时演示站
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Natsuyoi/folio)
+
+上方按钮用于**部署你自己的副本**，不是访客入口。登录 Render，核对套餐为 Free，通过表单填入 OpenAI 兼容的 `OPENAI_BASE_URL`（含 /v1）、`OPENAI_CHAT_MODEL` 和专用的 `OPENAI_API_KEY`。不要把密钥写进 Git。拿到 HTTPS 地址后可直接分享给访客。
+
+根目录 Dockerfile 将 Next.js 静态导出与 FastAPI 合并为一个服务。演示模式仅支持游客、四份只读资料、检索测试与临时问答；不允许注册、上传或修改文件。向量使用本地哈希，不依赖 GPU。免费实例闲置 15 分钟后会休眠，首次访问可能需要等待。重启、休眠或重新部署都会清空临时数据和计数。默认每个空间 5 轮、全站每日 40 轮，不能代替供应商的消费上限。请使用低额度专用 Key。
+
+下文介绍完整的 Docker Compose 自托管版本，支持持久化数据库、注册和文档管理。
+
 ## 一分钟体验
 
 1. 打开已部署的首页，选择「免登录体验」。系统创建独立临时库，内含 Folio 技术手册、RAG 入门、索引笔记与员工手册四份示例，不共享 demo 账号。

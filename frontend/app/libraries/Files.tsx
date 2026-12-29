@@ -178,6 +178,11 @@ export default function Files({
         ))}
       </div>
       <div
+        style={
+          process.env.NEXT_PUBLIC_DEMO === "true"
+            ? { display: "none" }
+            : undefined
+        }
         className={"kb-drop " + (drag ? "over" : "")}
         onDragOver={(e) => {
           e.preventDefault();
@@ -304,38 +309,45 @@ export default function Files({
               <button disabled={!d.count} onClick={() => view(d)}>
                 预览
               </button>
-              {d.state === "failed" && d.original && (
-                <button disabled={busy} onClick={() => operate(d, "retry")}>
-                  重试
-                </button>
-              )}
-              {d.state === "failed" &&
-                !d.count &&
-                replacement(d, "retry", "换文件重试")}
-              {d.count > 0 && !isActive(d) && (
+              {process.env.NEXT_PUBLIC_DEMO !== "true" && (
                 <>
-                  {d.original ? (
-                    <button
-                      disabled={busy}
-                      onClick={() => operate(d, "reparse")}
-                    >
-                      重新解析
+                  {d.state === "failed" && d.original && (
+                    <button disabled={busy} onClick={() => operate(d, "retry")}>
+                      重试
                     </button>
-                  ) : (
-                    replacement(d, "reparse", "补原件解析")
                   )}
-                  <button disabled={busy} onClick={() => operate(d, "reembed")}>
-                    重新向量化
+                  {d.state === "failed" &&
+                    !d.count &&
+                    replacement(d, "retry", "换文件重试")}
+                  {d.count > 0 && !isActive(d) && (
+                    <>
+                      {d.original ? (
+                        <button
+                          disabled={busy}
+                          onClick={() => operate(d, "reparse")}
+                        >
+                          重新解析
+                        </button>
+                      ) : (
+                        replacement(d, "reparse", "补原件解析")
+                      )}
+                      <button
+                        disabled={busy}
+                        onClick={() => operate(d, "reembed")}
+                      >
+                        重新向量化
+                      </button>
+                    </>
+                  )}
+                  <button
+                    className="danger"
+                    disabled={busy}
+                    onClick={() => confirm(d)}
+                  >
+                    删除
                   </button>
                 </>
               )}
-              <button
-                className="danger"
-                disabled={busy}
-                onClick={() => confirm(d)}
-              >
-                删除
-              </button>
             </div>
             {d.error && (
               <small className="kb-error">

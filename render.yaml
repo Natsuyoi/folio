@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: folio-knowledge-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GLOBAL_DAILY_REQUEST_LIMIT
+        value: "40"
+      - key: GUEST_DAILY_LIMIT
+        value: "5"
+      - key: AGENT_PLANNER
+        value: "true"
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

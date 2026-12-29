@@ -41,7 +41,7 @@ export default function Home() {
       const v = sessionStorage.getItem("folio");
       if (v) A(JSON.parse(v));
     } catch {}
-    openLogin(new URLSearchParams(location.search).has("login"));
+    openLogin(process.env.NEXT_PUBLIC_DEMO!=="true" && new URLSearchParams(location.search).has("login"));
     L(true);
     const expired = () => {
       sessionStorage.removeItem("folio");
