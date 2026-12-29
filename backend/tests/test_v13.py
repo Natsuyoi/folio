@@ -14,7 +14,7 @@ class Showcase(unittest.TestCase):
             a,b=enter(),enter()
             lib="/api/libraries/"+c.get("/api/libraries",headers=a).json()[0]["id"]
             self.assertEqual(c.get(lib,headers=b).status_code,403)
-            self.assertEqual(len(c.get(lib+"/documents",headers=a).json()),4)
+            self.assertEqual(len(c.get(lib+"/documents",headers=a).json()),6)
             self.assertEqual(c.post("/api/libraries",headers=b,json={"name":"no"}).status_code,403)
             t=c.post(lib+"/threads",headers=a,json={"name":"guest"}).json()
             path="/api/threads/"+t["id"]+"/stream"

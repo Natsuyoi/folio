@@ -38,7 +38,14 @@ async def upgrade_one(space,embed):
             doc.space=space
     return True
 
-def ranked(owner,lib,query,vector,space,k,floor,mode="hybrid"):
+_CODE = re.compile(r"(?<![a-z0-9_-])[a-z][a-z0-9]*-[0-9]+(?:-[a-z0-9]+)*(?![a-z0-9_-])", re.I | re.ASCII)
+
+
+def identifiers(value):
+    return set(_CODE.findall(value.lower()))
+
+
+def ranked(owner,lib,query,vector,space,k,floor,mode="hybrid",*,strict=False):
     cols="c.id,c.doc,d.name,c.seq,c.page,c.body"
     joins=" FROM chunks c JOIN documents d ON d.id=c.doc JOIN libraries l ON l.id=d.library "
     where=" WHERE l.owner=:o AND l.id=:l AND d.count>0 "
@@ -53,6 +60,19 @@ def ranked(owner,lib,query,vector,space,k,floor,mode="hybrid"):
             if channel=="bm25":item["bm25"]=r.lexical
             if channel=="vector":item["score"]=round(r.sim,4)
     with DB() as db:
+        codes = identifiers(query) if strict else set()
+        if codes:
+            # Filter before either channel's LIMIT, not just on the fused top K.
+            # Bind each code separately so the SQLite statement cache stays bounded.
+            conn = db.connection().connection.driver_connection
+            conn.create_function("folio_has_code", 2, lambda body, code: int(code in identifiers(body)))
+            if len(codes) > 8:
+                return []
+            clauses = []
+            for i, code in enumerate(sorted(codes)):
+                args[f"code{i}"] = code
+                clauses.append(f"folio_has_code(c.body,:code{i})")
+            where += " AND (" + " OR ".join(clauses) + ") "
         if mode!="bm25" and vector is not None:
             sql="SELECT "+cols+",CASE WHEN d.space=:space AND length(c.vector)=length(:v) THEN 1-vec_distance_cosine(c.vector,:v) END AS sim"+joins+where+"AND sim>=:floor ORDER BY sim DESC,c.id LIMIT :n"
             merge(db.execute(text(sql),dict(args,floor=floor)),"vector")

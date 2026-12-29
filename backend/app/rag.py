@@ -145,8 +145,20 @@ async def search(owner, lib, query):
         v, = await vectors([query])
     except Exception:
         v = None  # BM25 remains usable during provider outages.
-    hits=hybrid.ranked(owner,lib,query,v,SPACE,min(30,K*3),MIN_SCORE)
-    return rerank(query,hits,K)
+    return retrieve(owner, lib, query, v, K, MIN_SCORE)[0]
+
+
+def retrieve(owner, lib, query, vector, k, floor, *, strict=True):
+    pool = hybrid.ranked(owner, lib, query, vector, SPACE, min(30, k*3), floor, strict=strict)
+    for rank, hit in enumerate(pool, 1):
+        hit["fusion_rank"] = rank
+    hits = rerank(query, pool, k)
+    codes = hybrid.identifiers(query) if strict else set()
+    if not codes:
+        return hits, []
+    present = {c for hit in hits for c in hybrid.identifiers(hit["text"])}
+    missing = sorted(codes - present)
+    return ([] if missing else hits), missing
 
 
 def rerank(query,hits,k):

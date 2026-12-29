@@ -169,7 +169,7 @@ export default function Showcase({
               <p role="alert">{error}</p>
             ) : (
               <aside>
-                独立访客空间 · 内置 4 份资料 ·{" "}
+                独立访客空间 · 内置 6 份资料 ·{" "}
                 {process.env.NEXT_PUBLIC_DEMO === "true"
                   ? "休眠后重置"
                   : "8 小时后过期"}

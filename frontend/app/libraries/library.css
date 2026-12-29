@@ -1,3 +1,54 @@
+.lab-examples {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 15px;
+  color: var(--sub);
+}
+.lab-examples button {
+  border-radius: 20px;
+  padding: 6px 12px;
+  color: var(--pine);
+  background: #efedff;
+}
+.lab-ab {
+  margin: 18px 0;
+  background: #f1efff;
+  border: 1px solid #dcd7ff;
+  padding: 18px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.lab-ab > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.lab-ab section {
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.lab-ab button {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  padding-top: 9px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.lab-ab b,
+.lab-ab button:hover {
+  color: var(--pine);
+}
+.lab-ab p {
+  font-size: 13px;
+  margin-top: 10px;
+}
 .kb {
   min-height: 100dvh;
   background: #f6f7fc;

@@ -192,9 +192,16 @@ async def probe(lid:str,form:Probe,owner:str=Depends(user_id)):
         except Exception:
             warning="向量服务不可用。" + ("仅展示关键词结果。" if form.mode=="hybrid" else "")
     mid=time.perf_counter()
-    hits=rag.hybrid.ranked(owner,lid,form.question,vec,rag.SPACE,min(30,form.k*3) if form.mode=="hybrid" else form.k,form.floor,form.mode)
-    if form.mode=="hybrid": hits=rag.rerank(form.question,hits,form.k)
-    return {"results":hits,"warning":warning,"mode":form.mode,"model":rag.EMBED,
+    comparison=None
+    if form.mode=="hybrid":
+        codes=sorted(rag.hybrid.identifiers(form.question))
+        hits, missing=rag.retrieve(owner,lid,form.question,vec,form.k,form.floor)
+        before=rag.retrieve(owner,lid,form.question,vec,form.k,form.floor,strict=False)[0] if codes else hits
+        comparison={"codes":codes,"missing":missing,
+                    "before":[{"id":h["id"],"source":h["source"],"chunk":h["chunk"]} for h in before]}
+    else:
+        hits=rag.hybrid.ranked(owner,lid,form.question,vec,rag.SPACE,form.k,form.floor,form.mode)
+    return {"results":hits,"comparison":comparison,"warning":warning,"mode":form.mode,"model":rag.EMBED,
             "elapsed_ms":round((time.perf_counter()-start)*1000,2),
             "embedding_ms":round((mid-start)*1000,2),"context":"\n\n".join(
                 f"[{i}] {r['text']}" for i,r in enumerate(hits,1))}

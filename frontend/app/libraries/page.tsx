@@ -192,7 +192,7 @@ export default function Libraries() {
                   lock={lock}
                 />
               ) : (
-                <Lab key={id} token={auth.token} lid={id} />
+                <Lab key={id} token={auth.token} lid={id} guest={auth.guest} />
               )}
             </>
           ) : (

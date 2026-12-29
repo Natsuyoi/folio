@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { api, Ref } from "../../lib/api";
 import SourceReader from "../../components/SourceReader";
 type Hit = Ref & {
+  fusion_rank?: number;
   rrf: number;
   rerank?: number;
   coverage?: number;
@@ -10,6 +11,11 @@ type Hit = Ref & {
   bm25?: number;
 };
 type Report = {
+  comparison?: {
+    codes: string[];
+    missing: string[];
+    before: Pick<Hit, "id" | "source" | "chunk">[];
+  };
   results: Hit[];
   elapsed_ms: number;
   embedding_ms: number;
@@ -23,7 +29,15 @@ const modes: Record<string, string> = {
   bm25: "关键词 BM25",
   vector: "语义向量",
 };
-export default function Lab({ token, lid }: { token: string; lid: string }) {
+export default function Lab({
+  token,
+  lid,
+  guest,
+}: {
+  token: string;
+  lid: string;
+  guest?: boolean;
+}) {
   const [q, write] = useState(""),
     [mode, choose] = useState("hybrid"),
     [k, top] = useState(4),
@@ -40,8 +54,8 @@ export default function Lab({ token, lid }: { token: string; lid: string }) {
       })
       .catch((e) => fail(e.message));
   }, [token]);
-  async function run() {
-    if (busy || !q.trim()) return;
+  async function run(question = q, strategy = mode) {
+    if (busy || !question.trim()) return;
     fail("");
     lock(true);
     show(undefined);
@@ -49,7 +63,7 @@ export default function Lab({ token, lid }: { token: string; lid: string }) {
       show(
         await api<Report>("/libraries/" + lid + "/probe", token, {
           method: "POST",
-          body: JSON.stringify({ question: q, k, mode, floor }),
+          body: JSON.stringify({ question, k, mode: strategy, floor }),
         }),
       );
     } catch (e) {
@@ -71,6 +85,26 @@ export default function Lab({ token, lid }: { token: string; lid: string }) {
           <h2>测试问题</h2>
           <small>只检索，不调用对话模型，不写入会话</small>
         </div>
+        {guest && (
+          <div className="lab-examples">
+            <span>试试相似故障码</span>
+            {["SYNC-401", "SYNC-402"].map((code, i) => (
+              <button
+                key={code}
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  const example = code + " 同步失败怎么办？";
+                  write(example);
+                  choose("hybrid");
+                  run(example, "hybrid");
+                }}
+              >
+                {code} · {i ? "未收录" : "已有记录"} ↗
+              </button>
+            ))}
+          </div>
+        )}
         <textarea
           required
           disabled={busy}
@@ -132,6 +166,38 @@ export default function Lab({ token, lid }: { token: string; lid: string }) {
       {report ? (
         <>
           {report.warning && <p className="alert">{report.warning}</p>}
+          {!!report.comparison?.codes.length && (
+            <section className="lab-ab">
+              <h3>
+                完整编号校验 ·{" "}
+                {report.comparison.codes.join(" / ").toUpperCase()}
+              </h3>
+              <div>
+                {[report.comparison.before, report.results].map((rows, i) => (
+                  <section key={i}>
+                    <small>
+                      {i ? "B　完整编号过滤 + 混合检索" : "A　原混合检索"}
+                    </small>
+                    {rows.map((r, j) => (
+                      <button key={r.id} onClick={() => read(r.id)}>
+                        <b>{j + 1}</b> {r.source} · #{r.chunk} ↗
+                      </button>
+                    ))}
+                    {!rows.length && <p>无候选片段</p>}
+                  </section>
+                ))}
+              </div>
+              {report.comparison.missing.length > 0 && (
+                <p role="status">
+                  {report.comparison.codes.length > 8
+                    ? "一次最多比较 8 个编号。"
+                    : "当前 Top-K 未覆盖 " +
+                      report.comparison.missing.join("、").toUpperCase() +
+                      "，不向回答模型提供相似编号的片段。"}
+                </p>
+              )}
+            </section>
+          )}
           <div className="kb-row kb-results">
             <h2>命中 {report.results.length} 个片段</h2>
             <small>
@@ -176,7 +242,8 @@ export default function Lab({ token, lid }: { token: string; lid: string }) {
                     )}
                     {report.mode === "hybrid" && (
                       <span>
-                        RRF {r.rrf.toFixed(6)} · 重排 {r.rerank?.toFixed(3)} ·
+                        融合 #{r.fusion_rank} → 重排 #{i + 1} · RRF{" "}
+                        {r.rrf.toFixed(6)} · 重排 {r.rerank?.toFixed(3)} ·
                         词项覆盖 {Math.round((r.coverage || 0) * 100)}%
                       </span>
                     )}

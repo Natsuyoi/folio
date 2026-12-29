@@ -112,7 +112,7 @@ async def run_turn(tid, owner, lib, question, use_tool, history):
             query = rewrite(question,history)
             name = TOOL if use_tool or stat_intent else ("list_documents" if re.search("文档列表|哪些文档|哪些文件|列出.*文件",question) else "")
             args = {}
-            if not name and rag.KEY and rag.PROVIDER=="openai" and os.getenv("AGENT_PLANNER","false")=="true":
+            if not name and not rag.hybrid.identifiers(query) and rag.KEY and rag.PROVIDER=="openai" and os.getenv("AGENT_PLANNER","false")=="true":
                 try:
                     name,args = await asyncio.wait_for(planner.choose(query),15)
                 except Exception:
