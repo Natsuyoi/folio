@@ -1,0 +1,29 @@
+name: Verify and deploy Folio
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: folio-deployment
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r backend/requirements.txt && python -m unittest discover -s backend/tests -v
+      - name: Verify gateway and containers
+        run: |
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          docker compose up --build -d --wait
+          curl --fail --retry 8 --retry-all-errors http://localhost:8080/api/health
+          curl --fail http://localhost:8080/ -o /dev/null
+          docker compose down -v
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    environment: production
+    runs-on: [self-hosted, linux, folio]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy verified revision
+        run: docker compose -p folio-public --env-file /etc/folio/production.env up -d --build --wait

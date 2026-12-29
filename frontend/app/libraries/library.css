@@ -1,0 +1,490 @@
+.kb {
+  min-height: 100dvh;
+  background: #f6f7fc;
+}
+.kb-head {
+  display: flex;
+  height: 72px;
+  gap: 48px;
+  background: white;
+  justify-content: flex-start;
+  padding: 0 4vw;
+}
+.kb-head nav {
+  display: flex;
+  gap: 30px;
+  height: 100%;
+  align-items: stretch;
+  font-size: 14px;
+}
+.kb-head nav b {
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid var(--pine);
+  color: var(--ink);
+}
+.kb-head .account {
+  margin-left: auto;
+}
+.kb-frame {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  max-width: 1510px;
+  margin: auto;
+  padding: 38px 4vw;
+  gap: 4vw;
+}
+.kb-main {
+  min-width: 0;
+}
+.kb h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+.kb-libs {
+  align-self: start;
+  padding: 20px 14px;
+  background: #eaebfa;
+  border-radius: 14px;
+}
+.kb-row,
+.kb-actions,
+.kb-tools,
+.kb-scores {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kb-row {
+  justify-content: space-between;
+}
+.kb-libs .kb-row {
+  padding: 0 6px 14px;
+}
+.kb-libs .kb-row span,
+.kb-scores span {
+  background: #eeecff;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.kb-libs button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.kb-libs button[aria-pressed="true"] {
+  background: #dbd9ff;
+  font-weight: 650;
+}
+.kb-libs button:hover,
+.kb-tools button:hover,
+.kb-attach:hover,
+.kb-actions button:hover {
+  background: #eeecff;
+}
+.kb-libs .kb-add {
+  border: 1px dashed #938ed0;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.kb-collection span {
+  padding-right: 6px;
+}
+.kb-title h1 {
+  font-size: 30px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.kb-actions,
+.kb-tools {
+  font-size: 12px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.kb-actions button,
+.kb-tools button,
+.kb-attach {
+  padding: 6px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kb-tabs {
+  display: flex;
+  gap: 26px;
+  margin: 18px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.kb-tabs button {
+  padding: 8px 0 12px;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+}
+.kb-tabs button[aria-pressed="true"] {
+  font-weight: 650;
+  color: var(--pine);
+  border-bottom-color: var(--pine);
+}
+.kb-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 10px 0 20px;
+}
+.kb-metrics > div,
+.kb-file,
+.kb-lab form,
+.kb-hit,
+.kb-context,
+.kb-batch {
+  background: white;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  padding: 16px 19px;
+}
+.kb-metrics b {
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.kb-drop {
+  padding: 25px;
+  border: 1px dashed #aea9dc;
+  border-radius: 12px;
+  background: #f3f2fe;
+  color: #5045bd;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.kb-drop.over {
+  background: var(--lime);
+}
+.kb-drop button,
+.kb-options button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.kb-drop small,
+.kb-file small {
+  margin-top: 4px;
+}
+.kb-filters {
+  margin: 28px 0 14px;
+}
+.kb-filters h2 {
+  margin-right: auto;
+}
+.kb-filters h2 small,
+.kb-hit small {
+  display: inline;
+}
+.kb-filters input,
+.kb select,
+.kb-options input,
+.kb-lab textarea {
+  background: white;
+  border: 1px solid #d5ddcf;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 13px;
+  min-width: 0;
+}
+.kb-file {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 42px minmax(130px, 1fr) 108px auto;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.kb-file-name button,
+.kb-title > div:first-child,
+.kb-hit > div > div,
+.kb-batch span,
+.kb-preview h2 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.kb-file-name button {
+  font-weight: 600;
+  text-align: left;
+}
+.kb-file-name button:disabled {
+  opacity: 1;
+}
+.kb-ext {
+  font:
+    bold 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.5px;
+  background: #eaf0e3;
+  border-radius: 6px;
+  padding: 14px 5px;
+  text-align: center;
+}
+.kb-state {
+  padding: 3px 7px;
+  font-size: 11px;
+  border-radius: 5px;
+  background: #faf1d7;
+  color: #84601a;
+}
+.kb-state.ready {
+  background: #e1f2e2;
+  color: #206044;
+}
+.kb-state.failed,
+.kb-error,
+.kb-tools .danger {
+  color: #9a4430;
+}
+.kb-state.failed {
+  background: #ffebe5;
+}
+.kb-error {
+  grid-column: 2/-1;
+}
+.kb-tools {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.kb-file progress {
+  width: 94px;
+  display: block;
+  height: 6px;
+  accent-color: var(--pine);
+  margin-top: 8px;
+}
+.kb-batch,
+.kb .alert {
+  margin: 12px 0;
+  padding: 12px 16px;
+  font-size: 12px;
+}
+.kb-batch .kb-row {
+  padding: 3px 0;
+}
+.kb-empty {
+  text-align: center;
+  padding: 50px 12px;
+  color: var(--sub);
+}
+.kb-empty h2 {
+  margin-bottom: 14px;
+}
+.kb-preview {
+  background: var(--paper);
+  padding: 24px;
+  border-radius: 14px;
+  width: min(720px, 94vw);
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kb-text {
+  overflow: auto;
+  min-height: 120px;
+  margin: 8px 0;
+}
+.kb-text article {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 10px;
+  margin: 6px 0;
+}
+.kb-text p,
+.kb-context pre,
+.kb-hit p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  margin: 10px 0;
+}
+.kb-lab form {
+  padding: 22px;
+}
+.kb-lab textarea {
+  width: 100%;
+  margin: 14px 0 10px;
+  min-height: 82px;
+  font-size: 15px;
+  resize: vertical;
+  background: var(--paper);
+}
+.kb-options {
+  justify-content: flex-start;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.kb-options label {
+  font-size: 12px;
+  color: var(--sub);
+}
+.kb-options input,
+.kb-options select {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+}
+.kb-options input {
+  width: 104px;
+}
+.kb-results {
+  margin: 24px 0 12px;
+  flex-wrap: wrap;
+}
+.kb-hit,
+.kb-context {
+  margin-bottom: 12px;
+}
+.kb-hit button {
+  flex-shrink: 0;
+}
+.kb-context summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.kb-scores {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kb-scores span {
+  font-size: 11px;
+}
+.kb-scores span:nth-child(2) {
+  background: #eeeee1;
+}
+.kb-scores span:nth-child(3) {
+  background: #e2eeef;
+}
+.kb .overlay {
+  z-index: 30;
+}
+@media (max-width: 1120px) {
+  .kb-frame {
+    grid-template-columns: 194px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .kb-file {
+    grid-template-columns: 42px 1fr 108px;
+  }
+  .kb-tools {
+    grid-column: 2/-1;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 800px) {
+  .kb-head {
+    height: 60px;
+    gap: 20px;
+  }
+  .kb-head .brand b {
+    font-size: 26px;
+  }
+  .kb-head nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .kb-head .account {
+    display: none;
+  }
+  .kb-frame {
+    display: block;
+    padding: 16px;
+  }
+  .kb-libs {
+    margin-bottom: 20px;
+    padding: 10px;
+  }
+  .kb-libs .kb-row {
+    display: none;
+  }
+  .kb-libs .kb-add {
+    margin: 0 0 5px;
+    padding: 5px;
+  }
+  .kb-collection {
+    display: flex;
+    overflow: auto;
+  }
+  .kb-collection button {
+    width: auto;
+    max-width: 200px;
+    flex-shrink: 0;
+  }
+  .kb-title h1 {
+    font-size: 23px;
+  }
+  .kb-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .kb-metrics > div {
+    padding: 10px 14px;
+  }
+  .kb-metrics b {
+    font-size: 21px;
+  }
+  .kb-drop {
+    flex-wrap: wrap;
+    padding: 16px;
+    gap: 8px;
+  }
+  .kb-drop svg {
+    display: none;
+  }
+  .kb-drop button {
+    width: 100%;
+  }
+  .kb-filters {
+    flex-wrap: wrap;
+  }
+  .kb-filters h2 {
+    width: 100%;
+  }
+  .kb-filters input {
+    flex: 1;
+    width: 100px;
+  }
+  .kb-file {
+    padding: 12px;
+    gap: 6px;
+    grid-template-columns: 36px minmax(0, 1fr) 85px;
+  }
+  .kb-tools {
+    grid-column: 1/-1;
+  }
+  .kb-tools button,
+  .kb-attach {
+    padding: 5px;
+  }
+  .kb-options button {
+    width: 100%;
+  }
+  .kb-lab form {
+    padding: 14px;
+  }
+  .kb-title {
+    align-items: end;
+  }
+  .kb-title .kb-actions {
+    flex-direction: column;
+  }
+  .kb-preview {
+    padding: 14px;
+  }
+  .kb-file progress {
+    width: 80px;
+  }
+}

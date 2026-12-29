@@ -1,0 +1,22 @@
+# Folio · Knowledge workspace
+
+[中文](README.md) · [MIT](LICENSE)
+
+Chat with a personal document collection and follow numbered citations back to the source. The UI is in Chinese. Click **免登录体验** for an isolated guest library with four synthetic documents. Try “Folio 如何检索文档？” and open a source. Guest tokens expire after eight hours.
+
+![Folio](docs/home.png)
+
+## Run
+
+Copy `.env.example` to `.env`. Generate a unique JWT_SECRET with `python -c "import secrets;print(secrets.token_urlsafe(48))"`. Keep all credentials out of version control. Set OPENAI_BASE_URL (including /v1), OPENAI_CHAT_MODEL and OPENAI_API_KEY on the server for real generation. The template runs with local hashing and an extractive fallback without API credentials.
+
+```sh
+docker compose up -d --build --wait
+docker compose ps
+```
+
+Visit http://127.0.0.1:8080 or /api/docs. Next.js and FastAPI share a single Nginx origin. SQLite FTS5 and sqlite-vec candidates are fused using reciprocal rank, reranked by lexical coverage and cosine, then deduplicated. A constrained tool selector can retrieve passages, list files or read counts. SSE streams output and tool events; citations and traces survive reloads.
+
+Keep the default loopback binding behind a TLS reverse proxy. Use a fresh volume, an API spending limit and a restricted provider key for public demos. Remote inference sends questions, extracts and recent context to the configured provider. Never use private documents in a public demo. Use a single API worker. Do not remove the named data volume during upgrades.
+
+Run `python -m unittest discover -s backend/tests -v` after installing backend/requirements.txt. See [deployment](docs/deploy.md) and [architecture](docs/architecture.md) for details.
