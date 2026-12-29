@@ -2,6 +2,10 @@
 
 **[在线体验 Folio ↗](https://folio-knowledge-demo.onrender.com)** · 无需注册，点击「免登录体验」即可提问。
 
+[查看检索评估](https://folio-knowledge-demo.onrender.com/evaluation/) · 切换 5 种策略、4 个指标，展开失败样本核对预期和实际排名。固定样本的离线结果不代表生成准确率。更新快照：`python scripts/benchmark.py frontend/lib/benchmark.json`。
+
+提问后在「依据与工具」展开执行链路，查看规划、检索、按需执行的只读工具及回答耗时。历史回放读取保存的步骤，不会再次请求模型。
+
 试问「员工满三年享有多少天带薪年假？」并点击回答中的引用核对原文。演示站只读，休眠后首次打开可能需要等待。请勿输入敏感信息。
 
 [English](README_EN.md) · [部署与升级](docs/deploy.md) · [架构与评测](docs/architecture.md) · [版本记录](CHANGELOG.md) · [MIT](LICENSE)

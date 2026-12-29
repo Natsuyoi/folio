@@ -20,6 +20,25 @@ export default function Evidence({
     <aside className="evidence">
       <div className="eyebrow">INSPECTOR</div>
       <h2>依据与工具</h2>
+      {!!turn?.steps?.length && (
+        <section>
+          <details open={turn.state === "running"}>
+            <summary>
+              执行链路 · {turn.steps.length} 步 ·{" "}
+              {Math.round(turn.steps.reduce((n, s) => n + s.ms, 0))} ms
+            </summary>
+            {turn.steps.map((s) => (
+              <div key={s.stage} className="run-step">
+                <b>{s.stage}</b>
+                <span style={{ color: s.degraded ? "#a54d18" : "#5243b8" }}>
+                  {s.detail}
+                </span>
+                <span>{s.ms} ms</span>
+              </div>
+            ))}
+          </details>
+        </section>
+      )}
       <section>
         <h3>
           来源引用 <i>{String(refs.length).padStart(2, "0")}</i>

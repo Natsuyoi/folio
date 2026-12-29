@@ -660,3 +660,4 @@ input[type="checkbox"] {
 
 .reader{width:min(720px,92vw);max-height:80vh;overflow:auto}.reader p{white-space:pre-wrap;padding:12px}.reader .hit{background:#e4efd4;border-left:3px solid #568459}.markdown{overflow-wrap:anywhere}.markdown pre{overflow:auto;background:#eef3e8;padding:12px}.markdown ul{list-style:disc;padding-left:22px}.markdown ol{list-style:decimal;padding-left:22px}.markdown table{border-collapse:collapse}.markdown td,.markdown th{border:1px solid #bdcab6;padding:4px 8px}.markdown a{text-decoration:underline}.markdown h2{font-size:1.3em}.markdown h3{font-size:1.15em}
 .cite{font-weight:650;color:#346342;text-decoration:underline;padding:0 2px}
+.run-step{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:7px 0;color:#747588;font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

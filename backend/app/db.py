@@ -81,6 +81,12 @@ class Thread(Identity, Base):
     library: Mapped[str] = mapped_column(ForeignKey("libraries.id", ondelete="CASCADE"), index=True)
     title: Mapped[str]
 
+class TurnRun(Base):
+    __tablename__ = "turn_runs"
+    turn: Mapped[str] = mapped_column(ForeignKey("turns.id", ondelete="CASCADE"), primary_key=True)
+    steps: Mapped[list] = mapped_column(JSON)
+
+
 class Turn(Identity, Base):
     __tablename__ = "turns"
     thread: Mapped[str] = mapped_column(ForeignKey("threads.id", ondelete="CASCADE"), index=True)

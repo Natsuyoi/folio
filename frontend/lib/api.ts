@@ -23,6 +23,7 @@ export type Turn = {
   question: string;
   answer: string;
   refs: Ref[];
+  steps?: { stage:string; detail:string; ms:number; degraded:boolean }[];
   trace: Trace | null;
   mode: string;
   state: string;

@@ -14,6 +14,8 @@ jobs:
       - run: pip install -r backend/requirements.txt
       - run: python -m unittest discover -s backend/tests -v
       - run: python scripts/benchmark.py retrieval.json
+      - name: Check evaluation snapshot
+        run: python -c "import json; assert json.load(open('retrieval.json')) == json.load(open('frontend/lib/benchmark.json'))"
       - uses: actions/upload-artifact@v4
         with:
           name: retrieval-comparison

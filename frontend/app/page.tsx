@@ -405,6 +405,7 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
       await consume(resp, (e, d) => {
         if (e === "start") setLiveTurn(d.id);
         if (e === "retrieval" && d.query !== q) N("本轮检索：" + d.query);
+        if (e === "step") patch(t => ({...t,steps:[...(t.steps || []),d]}));
         if (e === "citations") patch((t) => ({ ...t, refs: d }));
         if (e === "delta") patch((t) => ({ ...t, answer: t.answer + d.text }));
         if (e === "tool_start" || e === "tool_end")
@@ -468,6 +469,7 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
             {l.name}
           </button>
         ))}
+        <button className="navitem" disabled={busy} onClick={()=>location.assign("/evaluation/")}>检索评估　↗</button>
         <button className="navitem" disabled={busy||!lid} onClick={()=>location.assign("/libraries?tab=compare&library="+lid)}>文档对比　↗</button>
         <div className="rail-label mt-7">会话历史</div>
         {threads.length ? (

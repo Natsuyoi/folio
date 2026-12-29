@@ -134,7 +134,7 @@ export default function Showcase({
         <Brand />
         <div>
           <a href="#demo">示例问答</a>
-          <a href="#pipeline">工作原理</a>
+          <a href="/evaluation/">检索评估</a>
           <a href="/api/docs">API 文档 ↗</a>
           {repo?.startsWith("https://github.com/") && (
             <a href={repo}>GitHub ↗</a>

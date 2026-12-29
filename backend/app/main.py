@@ -16,7 +16,7 @@ from starlette.exceptions import HTTPException as StarHTTP
 
 from .streaming import managed_stream, active
 from . import agent, rag, security, documents, showcase, compare
-from .db import Base, DB, Chunk, Document, Library, Thread, Turn, User, engine
+from .db import Base, DB, Chunk, Document, Library, Thread, Turn, TurnRun, User, engine
 from .security import user_id
 
 def seed():
@@ -219,8 +219,10 @@ def new_thread(lid:str,form:Named,owner:str=Depends(user_id)):
 def history(tid:str,owner:str=Depends(user_id)):
     with DB() as db:
         thread(db,tid,owner)
-        return [fields(x,"id","question","answer","refs","trace","mode","state","created") for x in db.scalars(
-            select(Turn).where(Turn.thread==tid).order_by(Turn.created,Turn.id))]
+        rows = db.execute(select(Turn, TurnRun.steps).outerjoin(TurnRun, TurnRun.turn == Turn.id)
+                          .where(Turn.thread == tid).order_by(Turn.created, Turn.id))
+        return [dict(fields(x,"id","question","answer","refs","trace","mode","state","created"),
+                     steps=steps or []) for x, steps in rows]
 
 @app.post("/api/threads/{tid}/stream")
 async def stream(tid:str,form:Ask,owner:str=Depends(user_id)):

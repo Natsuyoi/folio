@@ -19,7 +19,14 @@ class Showcase(unittest.TestCase):
             t=c.post(lib+"/threads",headers=a,json={"name":"guest"}).json()
             path="/api/threads/"+t["id"]+"/stream"
             data={"question":"列出当前知识库有哪些文件"}
-            self.assertIn("list_documents",c.post(path,json=data,headers=a).text)
+            body = c.post(path,json=data,headers=a).text
+            self.assertIn("list_documents",body)
+            turns = path.removesuffix("stream")+"turns"
+            steps = c.get(turns,headers=a).json()[-1]["steps"]
+            self.assertEqual([s["stage"] for s in steps], ["规划","检索","工具","回答"])
+            self.assertTrue(all(s["ms"] >= 0 for s in steps))
+            self.assertEqual(body.count("event: step"),len(steps))
+            self.assertEqual(c.get(turns,headers=b).status_code,403)
             self.assertEqual(c.post(path,json=data,headers=a).status_code,429)
             self.assertEqual(c.post(path,json=data,headers=b).status_code,403)
             for hdr in (a,b):

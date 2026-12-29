@@ -1,0 +1,1032 @@
+[
+  {
+    "group": "rag_v11",
+    "query": "入职满一年有几天带薪假？",
+    "gold": "年假.md",
+    "top4": {
+      "bm25": [
+        "年假.md"
+      ],
+      "hash": [
+        "年假.md"
+      ],
+      "rrf": [
+        "年假.md"
+      ],
+      "v1.3": [
+        "年假.md"
+      ],
+      "guard": [
+        "年假.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "干了三年能歇多久？",
+    "gold": "年假.md",
+    "top4": {
+      "bm25": [
+        "年假.md"
+      ],
+      "hash": [],
+      "rrf": [
+        "年假.md"
+      ],
+      "v1.3": [
+        "年假.md"
+      ],
+      "guard": [
+        "年假.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "差旅费用报销截止时间？",
+    "gold": "差旅.md",
+    "top4": {
+      "bm25": [
+        "pay",
+        "差旅.md"
+      ],
+      "hash": [],
+      "rrf": [
+        "pay",
+        "差旅.md"
+      ],
+      "v1.3": [
+        "pay",
+        "差旅.md"
+      ],
+      "guard": [
+        "pay",
+        "差旅.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "住宿票据交给谁付款？",
+    "gold": "差旅.md",
+    "top4": {
+      "bm25": [
+        "pay-dup",
+        "差旅.md"
+      ],
+      "hash": [
+        "差旅.md"
+      ],
+      "rrf": [
+        "差旅.md",
+        "pay-dup"
+      ],
+      "v1.3": [
+        "差旅.md",
+        "pay-dup"
+      ],
+      "guard": [
+        "差旅.md",
+        "pay-dup"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "电脑坏了该去哪里维修？",
+    "gold": "设备.md",
+    "top4": {
+      "bm25": [],
+      "hash": [],
+      "rrf": [],
+      "v1.3": [],
+      "guard": []
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "无法开机找谁换机？",
+    "gold": "设备.md",
+    "top4": {
+      "bm25": [
+        "设备.md"
+      ],
+      "hash": [
+        "设备.md"
+      ],
+      "rrf": [
+        "设备.md"
+      ],
+      "v1.3": [
+        "设备.md"
+      ],
+      "guard": [
+        "设备.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "怎么预约会议室？",
+    "gold": "会议室.md",
+    "top4": {
+      "bm25": [
+        "会议室.md",
+        "gateway",
+        "pay-dup",
+        "sync-old"
+      ],
+      "hash": [
+        "会议室.md"
+      ],
+      "rrf": [
+        "会议室.md",
+        "gateway",
+        "pay-dup",
+        "sync-old"
+      ],
+      "v1.3": [
+        "会议室.md",
+        "gateway",
+        "pay-dup",
+        "sync-old"
+      ],
+      "guard": [
+        "会议室.md",
+        "gateway",
+        "pay-dup",
+        "sync-old"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "线上开会提前多久预订？",
+    "gold": "会议室.md",
+    "top4": {
+      "bm25": [
+        "会议室.md",
+        "年假.md"
+      ],
+      "hash": [
+        "会议室.md"
+      ],
+      "rrf": [
+        "会议室.md",
+        "年假.md"
+      ],
+      "v1.3": [
+        "会议室.md",
+        "年假.md"
+      ],
+      "guard": [
+        "会议室.md",
+        "年假.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "我订的快递从哪儿取？",
+    "gold": "物流.md",
+    "top4": {
+      "bm25": [
+        "物流.md"
+      ],
+      "hash": [],
+      "rrf": [
+        "物流.md"
+      ],
+      "v1.3": [
+        "物流.md"
+      ],
+      "guard": [
+        "物流.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "中午能领包裹吗？",
+    "gold": "物流.md",
+    "top4": {
+      "bm25": [
+        "物流.md"
+      ],
+      "hash": [
+        "物流.md"
+      ],
+      "rrf": [
+        "物流.md"
+      ],
+      "v1.3": [
+        "物流.md"
+      ],
+      "guard": [
+        "物流.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "客人的汽车从哪个门进？",
+    "gold": "停车.md",
+    "top4": {
+      "bm25": [
+        "停车.md"
+      ],
+      "hash": [],
+      "rrf": [
+        "停车.md"
+      ],
+      "v1.3": [
+        "停车.md"
+      ],
+      "guard": [
+        "停车.md"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "前台给几小时停车券？",
+    "gold": "停车.md",
+    "top4": {
+      "bm25": [
+        "停车.md",
+        "audio",
+        "camera"
+      ],
+      "hash": [
+        "停车.md"
+      ],
+      "rrf": [
+        "停车.md",
+        "audio",
+        "camera"
+      ],
+      "v1.3": [
+        "停车.md",
+        "audio",
+        "camera"
+      ],
+      "guard": [
+        "停车.md",
+        "audio",
+        "camera"
+      ]
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "quasar xenolith spin coefficient",
+    "gold": null,
+    "top4": {
+      "bm25": [],
+      "hash": [],
+      "rrf": [],
+      "v1.3": [],
+      "guard": []
+    }
+  },
+  {
+    "group": "rag_v11",
+    "query": "木星大红斑的直径",
+    "gold": null,
+    "top4": {
+      "bm25": [],
+      "hash": [],
+      "rrf": [],
+      "v1.3": [],
+      "guard": []
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "SYNC-401 同步失败怎么办？",
+    "gold": "sync",
+    "top4": {
+      "bm25": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync-net"
+      ],
+      "hash": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync"
+      ],
+      "rrf": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync"
+      ],
+      "v1.3": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync"
+      ],
+      "guard": [
+        "sync"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "sync-403 目录授权失败怎么解决？",
+    "gold": "sync-old",
+    "top4": {
+      "bm25": [
+        "sync-old",
+        "sync",
+        "gateway",
+        "pay-dup"
+      ],
+      "hash": [
+        "sync-old",
+        "gateway",
+        "sync",
+        "pay-dup"
+      ],
+      "rrf": [
+        "sync-old",
+        "gateway",
+        "sync",
+        "pay-dup"
+      ],
+      "v1.3": [
+        "sync-old",
+        "gateway",
+        "sync",
+        "pay-dup"
+      ],
+      "guard": [
+        "sync-old"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "SYNC-408 报错如何处理？",
+    "gold": "sync-net",
+    "top4": {
+      "bm25": [
+        "sync-net",
+        "sync",
+        "sync-old"
+      ],
+      "hash": [],
+      "rrf": [
+        "sync-net",
+        "sync",
+        "sync-old"
+      ],
+      "v1.3": [
+        "sync-net",
+        "sync",
+        "sync-old"
+      ],
+      "guard": [
+        "sync-net"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "PAY-401 支付失败怎么办？",
+    "gold": "pay",
+    "top4": {
+      "bm25": [
+        "pay-dup",
+        "gateway",
+        "pay",
+        "sync-old"
+      ],
+      "hash": [
+        "pay-dup",
+        "gateway",
+        "sync-old",
+        "pay"
+      ],
+      "rrf": [
+        "pay-dup",
+        "gateway",
+        "sync-old",
+        "pay"
+      ],
+      "v1.3": [
+        "pay-dup",
+        "gateway",
+        "sync-old",
+        "pay"
+      ],
+      "guard": [
+        "pay"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "pay-409 是什么原因？",
+    "gold": "pay-dup",
+    "top4": {
+      "bm25": [
+        "pay-dup",
+        "pay"
+      ],
+      "hash": [],
+      "rrf": [
+        "pay-dup",
+        "pay"
+      ],
+      "v1.3": [
+        "pay-dup",
+        "pay"
+      ],
+      "guard": [
+        "pay-dup"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "CX-20 相机电池容量是多少？",
+    "gold": "camera",
+    "top4": {
+      "bm25": [
+        "camera-plus",
+        "camera-pro",
+        "audio",
+        "camera"
+      ],
+      "hash": [
+        "camera-plus",
+        "camera-pro",
+        "audio",
+        "camera"
+      ],
+      "rrf": [
+        "camera-plus",
+        "camera-pro",
+        "audio",
+        "camera"
+      ],
+      "v1.3": [
+        "camera-plus",
+        "camera-pro",
+        "audio",
+        "camera"
+      ],
+      "guard": [
+        "camera"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "CX-200 的标配电池多大？",
+    "gold": "camera-plus",
+    "top4": {
+      "bm25": [
+        "camera",
+        "camera-plus",
+        "camera-pro",
+        "audio"
+      ],
+      "hash": [
+        "camera-plus",
+        "camera",
+        "camera-pro",
+        "audio"
+      ],
+      "rrf": [
+        "camera-plus",
+        "camera",
+        "camera-pro",
+        "audio"
+      ],
+      "v1.3": [
+        "camera",
+        "camera-plus",
+        "camera-pro",
+        "audio"
+      ],
+      "guard": [
+        "camera-plus"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "CX-20-Pro 的电池多大？",
+    "gold": "camera-pro",
+    "top4": {
+      "bm25": [
+        "camera-pro",
+        "camera",
+        "camera-plus",
+        "audio"
+      ],
+      "hash": [
+        "camera-pro",
+        "camera",
+        "camera-plus",
+        "audio"
+      ],
+      "rrf": [
+        "camera-pro",
+        "camera",
+        "camera-plus",
+        "audio"
+      ],
+      "v1.3": [
+        "camera-pro",
+        "camera",
+        "camera-plus",
+        "audio"
+      ],
+      "guard": [
+        "camera-pro"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "AX-20 的电池容量是多少？",
+    "gold": "audio",
+    "top4": {
+      "bm25": [
+        "camera-plus",
+        "audio",
+        "camera-pro",
+        "camera"
+      ],
+      "hash": [
+        "camera-plus",
+        "audio",
+        "camera",
+        "camera-pro"
+      ],
+      "rrf": [
+        "camera-plus",
+        "audio",
+        "camera",
+        "camera-pro"
+      ],
+      "v1.3": [
+        "camera-plus",
+        "audio",
+        "camera",
+        "camera-pro"
+      ],
+      "guard": [
+        "audio"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "OPS-17 紧急变更由谁审批？",
+    "gold": "permit",
+    "top4": {
+      "bm25": [
+        "permit2",
+        "permit"
+      ],
+      "hash": [
+        "permit2",
+        "permit"
+      ],
+      "rrf": [
+        "permit2",
+        "permit"
+      ],
+      "v1.3": [
+        "permit2",
+        "permit"
+      ],
+      "guard": [
+        "permit"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "OPS-170 谁来批准紧急变更？",
+    "gold": "permit2",
+    "top4": {
+      "bm25": [
+        "permit",
+        "permit2"
+      ],
+      "hash": [
+        "permit",
+        "permit2"
+      ],
+      "rrf": [
+        "permit",
+        "permit2"
+      ],
+      "v1.3": [
+        "permit",
+        "permit2"
+      ],
+      "guard": [
+        "permit2"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "访客无线网络几点开放？",
+    "gold": "wifi",
+    "top4": {
+      "bm25": [
+        "wifi",
+        "sync-net",
+        "停车.md",
+        "物流.md"
+      ],
+      "hash": [
+        "wifi",
+        "sync-net"
+      ],
+      "rrf": [
+        "wifi",
+        "sync-net",
+        "停车.md",
+        "物流.md"
+      ],
+      "v1.3": [
+        "wifi",
+        "sync-net",
+        "停车.md",
+        "物流.md"
+      ],
+      "guard": [
+        "wifi",
+        "sync-net",
+        "停车.md",
+        "物流.md"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "支付回调签名不匹配怎么办？",
+    "gold": "pay",
+    "top4": {
+      "bm25": [
+        "pay",
+        "pay-dup",
+        "gateway",
+        "sync-old"
+      ],
+      "hash": [
+        "pay",
+        "pay-dup",
+        "gateway"
+      ],
+      "rrf": [
+        "pay",
+        "pay-dup",
+        "gateway",
+        "sync-old"
+      ],
+      "v1.3": [
+        "pay",
+        "pay-dup",
+        "gateway",
+        "sync-old"
+      ],
+      "guard": [
+        "pay",
+        "pay-dup",
+        "gateway",
+        "sync-old"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "为什么不能重复发起付款？",
+    "gold": "pay-dup",
+    "top4": {
+      "bm25": [
+        "pay-dup",
+        "差旅.md"
+      ],
+      "hash": [
+        "pay-dup"
+      ],
+      "rrf": [
+        "pay-dup",
+        "差旅.md"
+      ],
+      "v1.3": [
+        "pay-dup",
+        "差旅.md"
+      ],
+      "guard": [
+        "pay-dup",
+        "差旅.md"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "网络超时同步怎么办？",
+    "gold": "sync-net",
+    "top4": {
+      "bm25": [
+        "sync-net",
+        "sync-old",
+        "gateway",
+        "pay-dup"
+      ],
+      "hash": [
+        "sync-net",
+        "sync-old",
+        "gateway",
+        "pay-dup"
+      ],
+      "rrf": [
+        "sync-net",
+        "sync-old",
+        "gateway",
+        "pay-dup"
+      ],
+      "v1.3": [
+        "sync-net",
+        "sync-old",
+        "gateway",
+        "pay-dup"
+      ],
+      "guard": [
+        "sync-net",
+        "sync-old",
+        "gateway",
+        "pay-dup"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "临时口令在哪领取？",
+    "gold": "wifi",
+    "top4": {
+      "bm25": [
+        "wifi",
+        "停车.md",
+        "物流.md"
+      ],
+      "hash": [
+        "wifi"
+      ],
+      "rrf": [
+        "wifi",
+        "停车.md",
+        "物流.md"
+      ],
+      "v1.3": [
+        "wifi",
+        "停车.md",
+        "物流.md"
+      ],
+      "guard": [
+        "wifi",
+        "停车.md",
+        "物流.md"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "SYNC-402 同步失败怎么办？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync-net"
+      ],
+      "hash": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync-net"
+      ],
+      "rrf": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync-net"
+      ],
+      "v1.3": [
+        "sync-old",
+        "gateway",
+        "pay-dup",
+        "sync-net"
+      ],
+      "guard": []
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "PAY-408 是否重复支付？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "pay-dup",
+        "pay",
+        "sync-net"
+      ],
+      "hash": [
+        "pay-dup"
+      ],
+      "rrf": [
+        "pay-dup",
+        "pay",
+        "sync-net"
+      ],
+      "v1.3": [
+        "pay-dup",
+        "pay",
+        "sync-net"
+      ],
+      "guard": []
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "CX-201 相机容量是多少？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "camera-plus",
+        "camera-pro",
+        "camera",
+        "audio"
+      ],
+      "hash": [
+        "camera-plus",
+        "camera-pro"
+      ],
+      "rrf": [
+        "camera-plus",
+        "camera-pro",
+        "camera",
+        "audio"
+      ],
+      "v1.3": [
+        "camera-plus",
+        "camera-pro",
+        "camera",
+        "audio"
+      ],
+      "guard": []
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "OPS-19 紧急变更由谁审批？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "permit2",
+        "permit"
+      ],
+      "hash": [
+        "permit2",
+        "permit"
+      ],
+      "rrf": [
+        "permit2",
+        "permit"
+      ],
+      "v1.3": [
+        "permit2",
+        "permit"
+      ],
+      "guard": []
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "AX-200 电池容量多大？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "camera-plus",
+        "audio",
+        "camera-pro",
+        "camera"
+      ],
+      "hash": [
+        "camera-plus",
+        "audio",
+        "camera-pro",
+        "camera"
+      ],
+      "rrf": [
+        "camera-plus",
+        "audio",
+        "camera-pro",
+        "camera"
+      ],
+      "v1.3": [
+        "camera-plus",
+        "audio",
+        "camera-pro",
+        "camera"
+      ],
+      "guard": []
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "CX-20-Lite 续航多久？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "camera",
+        "camera-pro",
+        "audio",
+        "camera-plus"
+      ],
+      "hash": [
+        "camera"
+      ],
+      "rrf": [
+        "camera",
+        "camera-pro",
+        "audio",
+        "camera-plus"
+      ],
+      "v1.3": [
+        "camera",
+        "camera-pro",
+        "audio",
+        "camera-plus"
+      ],
+      "guard": []
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "访客停车券可以续期吗？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "停车.md",
+        "wifi"
+      ],
+      "hash": [
+        "停车.md"
+      ],
+      "rrf": [
+        "停车.md",
+        "wifi"
+      ],
+      "v1.3": [
+        "停车.md",
+        "wifi"
+      ],
+      "guard": [
+        "停车.md",
+        "wifi"
+      ]
+    }
+  },
+  {
+    "group": "contrast",
+    "query": "公司报销审批需要几天？",
+    "gold": null,
+    "top4": {
+      "bm25": [
+        "permit2",
+        "差旅.md"
+      ],
+      "hash": [
+        "permit2"
+      ],
+      "rrf": [
+        "permit2",
+        "差旅.md"
+      ],
+      "v1.3": [
+        "permit2",
+        "差旅.md"
+      ],
+      "guard": [
+        "permit2",
+        "差旅.md"
+      ]
+    }
+  }
+]
