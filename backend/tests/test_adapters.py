@@ -26,14 +26,21 @@ class Adapters(unittest.TestCase):
                 self.send_response(200); self.end_headers()
                 if self.path.endswith("/embeddings"):
                     self.wfile.write(json.dumps({"data":[{"index":i,"embedding":[1.,0.]} for i,_ in enumerate(body["input"])]}).encode())
+                elif body.get("tools"):
+                    self.wfile.write(json.dumps({"choices":[{"message":{"tool_calls":[{"function":{"name":"finish","arguments":"{}"}}]}}],"usage":{"prompt_tokens":5,"completion_tokens":2,"total_tokens":7}}).encode())
                 else:
-                    self.wfile.write(b'data: {"choices":[{"delta":{"content":"April [1]"}}]}\n\ndata: [DONE]\n\n')
+                    self.wfile.write(b'data: {"choices":[{"delta":{"content":"April [1]"}}]}\n\ndata: {"choices":[],"usage":{"prompt_tokens":7,"completion_tokens":3,"total_tokens":10}}\n\ndata: [DONE]\n\n')
         s=ThreadingHTTPServer(("127.0.0.1",0),Provider);th=threading.Thread(target=s.serve_forever,daemon=True);th.start()
         try:
             async def run():
                 self.assertEqual(len((await rag.vectors(["a"]))[0]),8)
                 self.assertEqual("".join([x async for x in agent.model_tokens("q",[],None,[])]),"April [1]")
-            with patch("app.showcase.reserve"),patch.object(rag,"KEY","protocol-fixture"),patch.object(rag,"BASE",f"http://127.0.0.1:{s.server_port}/v1"),patch.object(rag,"EMBED","test"):
+            with patch("app.showcase.reserve"),patch.object(rag,"KEY","protocol-fixture"),patch.object(rag,"BASE",f"http://127.0.0.1:{s.server_port}/v1"),patch.object(rag,"EMBED","test"),patch.object(agent.observability,"record") as record:
                 asyncio.run(run())
-            self.assertEqual(paths,["/v1/embeddings","/v1/chat/completions"])
+                self.assertEqual(record.call_args.kwargs["data"]["usage"]["total_tokens"],10)
+            from app import agent_runtime
+            with patch.object(rag,"BASE",f"http://127.0.0.1:{s.server_port}/v1"), patch.object(rag,"KEY","protocol-fixture"), patch.object(agent_runtime.observability,"record") as record:
+                self.assertEqual(asyncio.run(agent_runtime.model_action("q", [], [])), ("finish", {}))
+                self.assertEqual(record.call_args.kwargs["data"]["usage"]["total_tokens"],7)
+            self.assertEqual(paths,["/v1/embeddings","/v1/chat/completions","/v1/chat/completions"])
         finally:s.shutdown();s.server_close();th.join()

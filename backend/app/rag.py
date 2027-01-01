@@ -66,6 +66,22 @@ def split(name, raw):
     parts = []
     for page, body in pages:
         body = body.strip()
+        if os.getenv("RAG_STRUCTURE_SPLIT", "false").lower() == "true":
+            # Keep section boundaries; only oversized sections use the legacy overlap window.
+            sections = re.split(r"(?m)(?=^#{1,6}\s)|\n\s*\n", body)
+            for section in sections:
+                section = section.strip()
+                if not section:
+                    continue
+                for start in range(0, len(section), 540):
+                    chunk = section[start:start+640].strip()
+                    if chunk:
+                        parts.append((page, chunk))
+                    if len(parts) > 1200:
+                        raise ValueError("too many chunks")
+                    if start + 640 >= len(section):
+                        break
+            continue
         for start in range(0, len(body), 540):
             chunk = body[start:start + 640].strip()
             if chunk:
@@ -140,7 +156,14 @@ async def worker():
             worked = False
         await asyncio.sleep(0.05 if worked else 0.6)
 
-async def search(owner, lib, query):
+def advanced_enabled():
+    return os.getenv("ADVANCED_RAG", "false").lower() == "true"
+
+
+async def search(owner, lib, query, *, options=None, history=None):
+    if options is not None or advanced_enabled():
+        from .advanced_rag import search as advanced_search
+        return (await advanced_search(owner, lib, query, options, history))[0]
     try:
         v, = await vectors([query])
     except Exception:

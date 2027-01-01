@@ -9,7 +9,7 @@ from contextlib import closing
 import httpx
 from sqlalchemy import select
 
-from . import rag, planner
+from . import rag, planner, observability
 from .db import DB, PATH, Turn, TurnRun
 
 TOOL = "library_stats"
@@ -42,6 +42,22 @@ def focus_evidence(question, refs):
     return "；".join(matches)
 
 async def model_tokens(question, refs, trace, history):
+    started = time.perf_counter()
+    telemetry = {}
+    status = "error"
+    try:
+        async for token in _model_tokens(question, refs, trace, history, telemetry):
+            yield token
+        status = "success"
+    except asyncio.CancelledError:
+        status = "cancelled"
+        raise
+    finally:
+        observability.record("model", model=rag.MODEL, status=status,
+                             duration_ms=round((time.perf_counter()-started)*1000, 2), data=telemetry)
+
+
+async def _model_tokens(question, refs, trace, history, telemetry):
     context = "\n".join(f"[{i}] {r['text']}" for i,r in enumerate(refs,1))
     focus = focus_evidence(question,refs)
     if focus:
@@ -65,7 +81,10 @@ async def model_tokens(question, refs, trace, history):
                 data = line[5:].strip()
                 if data == "[DONE]":
                     return
-                for choice in json.loads(data).get("choices", []):
+                packet = json.loads(data)
+                if isinstance(packet.get("usage"), dict):
+                    telemetry["usage"] = packet["usage"]
+                for choice in packet.get("choices", []):
                     token = choice.get("delta", {}).get("content")
                     if isinstance(token,str) and token:
                         yield token
@@ -125,7 +144,9 @@ async def run_turn(tid, owner, lib, question, use_tool, history):
         name = ""
         yield sse("start", {"id":tid})
         try:
-            query = rewrite(question,history)
+            # Advanced retrieval owns rewriting; legacy chat keeps its existing behavior.
+            advanced = rag.advanced_enabled()
+            query = question if advanced else rewrite(question,history)
             name = TOOL if use_tool or stat_intent else ("list_documents" if re.search("文档列表|哪些文档|哪些文件|列出.*文件",question) else "")
             args = {}
             route = "规则"
@@ -137,13 +158,18 @@ async def run_turn(tid, owner, lib, question, use_tool, history):
                     route = "规划降级"
                     yield sse("notice",{"message":"工具规划不可用，改用混合检索。"})
             yield finish(route + " · " + (name or "混合检索"), "检索", route=="规划降级")
-            lookup=args.get("query",query)
+            # The advanced pipeline must receive the original turn, even if the
+            # planner proposed a search query; its own rewrite switch controls it.
+            lookup = query if advanced else args.get("query",query)
             yield sse("retrieval", {"query":lookup})
             if name=="search_knowledge":
                 trace=dict(tool_name=name, arguments=args, result=None, elapsed_ms=None, error=None)
                 yield sse("tool_start",trace)
             started=time.perf_counter()
-            refs = await rag.search(owner,lib,lookup)
+            if advanced:
+                refs = await rag.search(owner,lib,lookup,history=history)
+            else:
+                refs = await rag.search(owner,lib,lookup)
             if trace:
                 trace.update(result={"hits":len(refs)}, elapsed_ms=round((time.perf_counter()-started)*1000,2))
                 yield sse("tool_end",trace)

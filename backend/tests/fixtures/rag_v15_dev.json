@@ -1,0 +1,583 @@
+{
+  "version": "1.5",
+  "split": "dev",
+  "synthetic": true,
+  "documents": [
+    {
+      "id": "dev-d01",
+      "name": "年假制度.md",
+      "chunks": [
+        "入职满一年员工享有五天带薪年假，满三年为十天。",
+        "年假申请应提前三个工作日在蓝鲸系统提交，直属主管审批。"
+      ]
+    },
+    {
+      "id": "dev-d02",
+      "name": "差旅报销.md",
+      "chunks": [
+        "出差返回后十四天内提交交通票和住宿发票，财务每周五付款。",
+        "出差酒店每晚上限六百元，境外差旅需事先取得部门负责人书面许可。"
+      ]
+    },
+    {
+      "id": "dev-d03",
+      "name": "设备服务.md",
+      "chunks": [
+        "电脑无法开机时带工牌到三楼技术服务台，备用机可借七天。",
+        "显示器闪屏请在工单平台选择硬件故障，不要自行拆开设备外壳。"
+      ]
+    },
+    {
+      "id": "dev-d04",
+      "name": "会议空间.md",
+      "chunks": [
+        "鲸鱼会议室容纳十二人，使用企业日历预约，最多提前七天。",
+        "橙树讨论间无需预约但仅供四人，投影遥控器在门边抽屉。"
+      ]
+    },
+    {
+      "id": "dev-d05",
+      "name": "访客通行.md",
+      "chunks": [
+        "访客从东门登记身份证件，员工应提前一日在门禁系统登记来访名单。",
+        "外来车辆凭前台停车券减免两小时费用，夜间二十二点后关闭访客入口。"
+      ]
+    },
+    {
+      "id": "dev-d06",
+      "name": "数据备份.md",
+      "chunks": [
+        "生产数据库每天凌晨两点做增量备份，每周日做全量备份。",
+        "备份保留三十天，恢复演练由值班运维每季度执行一次。"
+      ]
+    },
+    {
+      "id": "dev-d07",
+      "name": "采购甲A-17.md",
+      "chunks": [
+        "采购合同 A-17 的交付周期为三十天，质保期为一年。",
+        "合同 A-17 约定验收后支付尾款百分之二十，延期每日扣千分之一。"
+      ]
+    },
+    {
+      "id": "dev-d08",
+      "name": "采购乙A-170.md",
+      "chunks": [
+        "采购合同 A-170 交付周期四十五天，质保期两年。",
+        "A-170 要求货到支付百分之八十，延期每天扣千分之二。"
+      ]
+    },
+    {
+      "id": "dev-d09",
+      "name": "事故应急.md",
+      "chunks": [
+        "发现机房冒烟时先疏散人员，再拨内部应急电话七七九九，不要用水灭电器火。",
+        "应急集合点在南侧草坪，安全员清点人数后向现场负责人报告。"
+      ]
+    },
+    {
+      "id": "dev-d10",
+      "name": "实验室样品.md",
+      "chunks": [
+        "环境样品贴绿色标签并置于四度冷藏柜，接收时记录采集时间。",
+        "样品交接需双方在纸质清单签字，过期样品由实验室管理员统一处置。"
+      ]
+    },
+    {
+      "id": "dev-d11",
+      "name": "发布流程.md",
+      "chunks": [
+        "正式版本发布前必须通过回归测试并获得两名代码审查者批准。",
+        "周五下午不安排常规发布，紧急修复需值班经理确认并保留回滚包。"
+      ]
+    },
+    {
+      "id": "dev-d12",
+      "name": "退款规则.md",
+      "chunks": [
+        "课程开课前三天可全额退款，已经参加首节课后仅退剩余课时费用。",
+        "退款原路退回付款账户，审核通过后五个工作日到账。"
+      ]
+    },
+    {
+      "id": "dev-d13",
+      "name": "电池回收.md",
+      "chunks": [
+        "废旧锂电池送到西楼一层专用回收箱，破损电池应先联系环境管理员。",
+        "回收箱每周三清运，普通办公垃圾不得投入电池回收箱。"
+      ]
+    },
+    {
+      "id": "dev-d14",
+      "name": "档案借阅.md",
+      "chunks": [
+        "纸质合同档案由行政档案员保管，借阅需要部门盖章申请。",
+        "合同原件不得带离办公楼，复印件须加盖仅供核对印章。"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "dev-q001",
+      "question": "入职满一年能休几天年假？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d01:c1"
+      ]
+    },
+    {
+      "id": "dev-q002",
+      "question": "请年假应该提前多久提交？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d01:c2"
+      ]
+    },
+    {
+      "id": "dev-q003",
+      "question": "谁审批蓝鲸系统的休假申请？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d01:c2"
+      ]
+    },
+    {
+      "id": "dev-q004",
+      "question": "差旅报销最迟什么时候提交票据？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d02:c1"
+      ]
+    },
+    {
+      "id": "dev-q005",
+      "question": "出差住酒店每晚上限多少？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d02:c2"
+      ]
+    },
+    {
+      "id": "dev-q006",
+      "question": "境外差旅需要谁书面同意？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d02:c2"
+      ]
+    },
+    {
+      "id": "dev-q007",
+      "question": "电脑无法开机到哪里借备用机？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d03:c1"
+      ]
+    },
+    {
+      "id": "dev-q008",
+      "question": "显示器闪屏应该提交哪类工单？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d03:c2"
+      ]
+    },
+    {
+      "id": "dev-q009",
+      "question": "借出的备用机能用多久？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d03:c1"
+      ]
+    },
+    {
+      "id": "dev-q010",
+      "question": "鲸鱼会议室最多坐多少人？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d04:c1"
+      ]
+    },
+    {
+      "id": "dev-q011",
+      "question": "橙树讨论间需要预订吗？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d04:c2"
+      ]
+    },
+    {
+      "id": "dev-q012",
+      "question": "鲸鱼会议室提前几天能约？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d04:c1"
+      ]
+    },
+    {
+      "id": "dev-q013",
+      "question": "客人从哪个门登记证件？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d05:c1"
+      ]
+    },
+    {
+      "id": "dev-q014",
+      "question": "外来车辆能免几小时停车费？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d05:c2"
+      ]
+    },
+    {
+      "id": "dev-q015",
+      "question": "员工何时提交来访名单？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d05:c1"
+      ]
+    },
+    {
+      "id": "dev-q016",
+      "question": "生产库什么时候做增量备份？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d06:c1"
+      ]
+    },
+    {
+      "id": "dev-q017",
+      "question": "数据库备份保留多久？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d06:c2"
+      ]
+    },
+    {
+      "id": "dev-q018",
+      "question": "谁负责每季度恢复演练？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d06:c2"
+      ]
+    },
+    {
+      "id": "dev-q019",
+      "question": "A-17 的交付周期是什么？",
+      "category": "similar_identifier",
+      "gold": [
+        "dev-d07:c1"
+      ]
+    },
+    {
+      "id": "dev-q020",
+      "question": "A-17 验收后尾款比例是多少？",
+      "category": "similar_identifier",
+      "gold": [
+        "dev-d07:c2"
+      ]
+    },
+    {
+      "id": "dev-q021",
+      "question": "A-17 的质保期多久？",
+      "category": "similar_identifier",
+      "gold": [
+        "dev-d07:c1"
+      ]
+    },
+    {
+      "id": "dev-q022",
+      "question": "A-170 交货需要几天？",
+      "category": "similar_identifier",
+      "gold": [
+        "dev-d08:c1"
+      ]
+    },
+    {
+      "id": "dev-q023",
+      "question": "A-170 货到付款比例多少？",
+      "category": "similar_identifier",
+      "gold": [
+        "dev-d08:c2"
+      ]
+    },
+    {
+      "id": "dev-q024",
+      "question": "A-170 质保几年？",
+      "category": "similar_identifier",
+      "gold": [
+        "dev-d08:c1"
+      ]
+    },
+    {
+      "id": "dev-q025",
+      "question": "机房冒烟先做什么？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d09:c1"
+      ]
+    },
+    {
+      "id": "dev-q026",
+      "question": "应急集合点在哪里？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d09:c2"
+      ]
+    },
+    {
+      "id": "dev-q027",
+      "question": "疏散后的清点由谁负责？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d09:c2"
+      ]
+    },
+    {
+      "id": "dev-q028",
+      "question": "环境样品采用什么颜色标签？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d10:c1"
+      ]
+    },
+    {
+      "id": "dev-q029",
+      "question": "样品交接签字需要几方？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d10:c2"
+      ]
+    },
+    {
+      "id": "dev-q030",
+      "question": "环境样品应放在哪种柜中？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d10:c1"
+      ]
+    },
+    {
+      "id": "dev-q031",
+      "question": "正式发布需几名审查者批准？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d11:c1"
+      ]
+    },
+    {
+      "id": "dev-q032",
+      "question": "周五下午是否安排常规发布？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d11:c2"
+      ]
+    },
+    {
+      "id": "dev-q033",
+      "question": "紧急修复由谁确认？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d11:c2"
+      ]
+    },
+    {
+      "id": "dev-q034",
+      "question": "课程全额退款的时间条件是什么？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d12:c1"
+      ]
+    },
+    {
+      "id": "dev-q035",
+      "question": "退款会退到哪里？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d12:c2"
+      ]
+    },
+    {
+      "id": "dev-q036",
+      "question": "审核通过多久收到退款？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d12:c2"
+      ]
+    },
+    {
+      "id": "dev-q037",
+      "question": "废旧锂电池送到哪里？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d13:c1"
+      ]
+    },
+    {
+      "id": "dev-q038",
+      "question": "破损电池应该联系谁？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d13:c1"
+      ]
+    },
+    {
+      "id": "dev-q039",
+      "question": "电池回收箱哪天清运？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d13:c2"
+      ]
+    },
+    {
+      "id": "dev-q040",
+      "question": "合同档案由谁保管？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d14:c1"
+      ]
+    },
+    {
+      "id": "dev-q041",
+      "question": "借阅档案需什么申请？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d14:c1"
+      ]
+    },
+    {
+      "id": "dev-q042",
+      "question": "合同原件能带出办公楼吗？",
+      "category": "ordinary",
+      "gold": [
+        "dev-d14:c2"
+      ]
+    },
+    {
+      "id": "dev-q043",
+      "question": "请分别列出采购 A-17 的交付周期；以及 A-170 的质保期",
+      "category": "cross_document",
+      "gold": [
+        "dev-d07:c1",
+        "dev-d08:c1"
+      ]
+    },
+    {
+      "id": "dev-q044",
+      "question": "我既要借备用电脑；以及借阅纸质合同，各找谁办理",
+      "category": "multi_hop",
+      "gold": [
+        "dev-d03:c1",
+        "dev-d14:c1"
+      ]
+    },
+    {
+      "id": "dev-q045",
+      "question": "外来车辆停车减免多久；以及访客会议室鲸鱼能坐几人",
+      "category": "cross_document",
+      "gold": [
+        "dev-d05:c2",
+        "dev-d04:c1"
+      ]
+    },
+    {
+      "id": "dev-q046",
+      "question": "生产库备份保留时长；并且正式版本上线需几人审批",
+      "category": "cross_document",
+      "gold": [
+        "dev-d06:c2",
+        "dev-d11:c1"
+      ]
+    },
+    {
+      "id": "dev-q047",
+      "question": "退款审核通过到账时间；以及差旅财务付款日",
+      "category": "multi_hop",
+      "gold": [
+        "dev-d12:c2",
+        "dev-d02:c1"
+      ]
+    },
+    {
+      "id": "dev-q048",
+      "question": "环境样品交接手续；以及破损锂电池找谁处理",
+      "category": "multi_hop",
+      "gold": [
+        "dev-d10:c2",
+        "dev-d13:c1"
+      ]
+    },
+    {
+      "id": "dev-q049",
+      "question": "A-171 的交付周期是多少？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q050",
+      "question": "A-1700 质保期多久？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q051",
+      "question": "年假能折算成多少钱？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q052",
+      "question": "出差酒店允许携带宠物吗？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q053",
+      "question": "会议室取消预约罚款金额？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q054",
+      "question": "数据库异地备份所在城市？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q055",
+      "question": "环境样品的化学成分是什么？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q056",
+      "question": "退款支持加密货币提现吗？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q057",
+      "question": "访客无线网密码是什么？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q058",
+      "question": "电池回收服务供应商的银行账号？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q059",
+      "question": "木星大红斑的直径多大？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "dev-q060",
+      "question": "quasar xenolith spin coefficient",
+      "category": "unanswerable",
+      "gold": []
+    }
+  ]
+}

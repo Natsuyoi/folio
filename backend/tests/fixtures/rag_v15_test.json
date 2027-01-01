@@ -1,0 +1,584 @@
+{
+  "version": "1.5",
+  "split": "test",
+  "synthetic": true,
+  "documents": [
+    {
+      "id": "test-d01",
+      "name": "图书借还.md",
+      "chunks": [
+        "城市图书馆普通读者一次可借六本图书，借期二十一天。",
+        "图书到期前可在读者终端续借一次，热门预约书不支持续借。"
+      ]
+    },
+    {
+      "id": "test-d02",
+      "name": "冷链验收.md",
+      "chunks": [
+        "冷链食品到货时检验包装完整性并测量中心温度，不合格批次暂放隔离区。",
+        "冷链验收记录由仓库质检员签字，收货温度数据至少保存半年。"
+      ]
+    },
+    {
+      "id": "test-d03",
+      "name": "灯塔轮值.md",
+      "chunks": [
+        "灯塔展馆周一闭馆，其余工作日开放时间为上午九点至下午五点。",
+        "周末志愿者在北侧服务台报到，团体参观须提前两日预约。"
+      ]
+    },
+    {
+      "id": "test-d04",
+      "name": "工坊培训.md",
+      "chunks": [
+        "木工工坊新学员先完成护目镜与紧急停机按钮培训，再进入操作区。",
+        "砂轮机使用须由持证指导员在场，材料边角料投入蓝色周转箱。"
+      ]
+    },
+    {
+      "id": "test-d05",
+      "name": "旅客行李.md",
+      "chunks": [
+        "海港渡轮免费行李限额为每人十五公斤，超重行李需在票务柜台补票。",
+        "易碎行李由旅客自行妥善包装，自行车需预订货舱车位。"
+      ]
+    },
+    {
+      "id": "test-d06",
+      "name": "展品运输.md",
+      "chunks": [
+        "陶瓷展品装箱前使用无酸纸包裹，箱外标注向上及易碎标识。",
+        "运输途中每四小时记录一次湿度，到馆后静置十二小时再拆箱。"
+      ]
+    },
+    {
+      "id": "test-d07",
+      "name": "泵站B-28.md",
+      "chunks": [
+        "泵站 B-28 的额定流量为每小时八十立方米，巡检周期七天。",
+        "B-28 密封圈更换后进行二十分钟空载检查，由机械班长签署记录。"
+      ]
+    },
+    {
+      "id": "test-d08",
+      "name": "泵站B-280.md",
+      "chunks": [
+        "泵站 B-280 额定流量每小时一百二十立方米，每三天巡检。",
+        "B-280 密封圈更换后空载检查四十分钟，记录交设备主管审核。"
+      ]
+    },
+    {
+      "id": "test-d09",
+      "name": "志愿排班.md",
+      "chunks": [
+        "社区送餐志愿者每周二和周四上午集合，集合地点为邻里中心东厅。",
+        "临时缺席应在前一晚联系排班协调员，不得私自把服务对象名单转发。"
+      ]
+    },
+    {
+      "id": "test-d10",
+      "name": "花园灌溉.md",
+      "chunks": [
+        "屋顶花园夏季日出前进行滴灌，雨天关闭自动灌溉程序。",
+        "香草区使用收集雨水，蓄水桶每月由园艺员清洗一次。"
+      ]
+    },
+    {
+      "id": "test-d11",
+      "name": "课程考核.md",
+      "chunks": [
+        "急救基础课完成线上理论测验后参加现场演练，两个部分均通过才发结业证。",
+        "现场演练迟到超过十分钟视为缺考，补考由培训秘书另行安排。"
+      ]
+    },
+    {
+      "id": "test-d12",
+      "name": "维修预约.md",
+      "chunks": [
+        "自行车维修站通过社区小程序预约，周六提供免费胎压检测。",
+        "更换刹车线的配件费需车主确认后才能施工，完工车辆保管三天。"
+      ]
+    },
+    {
+      "id": "test-d13",
+      "name": "观鸟守则.md",
+      "chunks": [
+        "湿地观鸟请沿木栈道行走，繁殖季不得使用闪光灯拍摄。",
+        "望远镜可凭有效读者证在入口借用，发现受伤野鸟联系保护站巡护员。"
+      ]
+    },
+    {
+      "id": "test-d14",
+      "name": "食堂过敏原.md",
+      "chunks": [
+        "食堂含花生的菜品使用橙色餐牌，值班厨师负责核对每日过敏原清单。",
+        "食物过敏顾客可向窗口索取配料表，不确定成分时不要向顾客承诺无过敏原。"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "test-q001",
+      "question": "普通读者同时能借几本书？",
+      "category": "ordinary",
+      "gold": [
+        "test-d01:c1"
+      ]
+    },
+    {
+      "id": "test-q002",
+      "question": "热门预约书能否续借？",
+      "category": "ordinary",
+      "gold": [
+        "test-d01:c2"
+      ]
+    },
+    {
+      "id": "test-q003",
+      "question": "图书借期是多少天？",
+      "category": "ordinary",
+      "gold": [
+        "test-d01:c1"
+      ]
+    },
+    {
+      "id": "test-q004",
+      "question": "冷链食品到货需要检查什么？",
+      "category": "ordinary",
+      "gold": [
+        "test-d02:c1"
+      ]
+    },
+    {
+      "id": "test-q005",
+      "question": "冷链验收记录由谁签字？",
+      "category": "ordinary",
+      "gold": [
+        "test-d02:c2"
+      ]
+    },
+    {
+      "id": "test-q006",
+      "question": "不合格冷链批次放哪里？",
+      "category": "ordinary",
+      "gold": [
+        "test-d02:c1"
+      ]
+    },
+    {
+      "id": "test-q007",
+      "question": "灯塔展馆哪天不开放？",
+      "category": "ordinary",
+      "gold": [
+        "test-d03:c1"
+      ]
+    },
+    {
+      "id": "test-q008",
+      "question": "志愿者周末去哪报到？",
+      "category": "ordinary",
+      "gold": [
+        "test-d03:c2"
+      ]
+    },
+    {
+      "id": "test-q009",
+      "question": "团体参观提前多久预约？",
+      "category": "ordinary",
+      "gold": [
+        "test-d03:c2"
+      ]
+    },
+    {
+      "id": "test-q010",
+      "question": "新学员进入木工操作区之前学什么？",
+      "category": "ordinary",
+      "gold": [
+        "test-d04:c1"
+      ]
+    },
+    {
+      "id": "test-q011",
+      "question": "砂轮机使用需要谁在场？",
+      "category": "ordinary",
+      "gold": [
+        "test-d04:c2"
+      ]
+    },
+    {
+      "id": "test-q012",
+      "question": "材料边角料放什么颜色箱子？",
+      "category": "ordinary",
+      "gold": [
+        "test-d04:c2"
+      ]
+    },
+    {
+      "id": "test-q013",
+      "question": "渡轮免费行李限重是多少？",
+      "category": "ordinary",
+      "gold": [
+        "test-d05:c1"
+      ]
+    },
+    {
+      "id": "test-q014",
+      "question": "自行车上渡轮应预订什么？",
+      "category": "ordinary",
+      "gold": [
+        "test-d05:c2"
+      ]
+    },
+    {
+      "id": "test-q015",
+      "question": "超重行李在哪里补票？",
+      "category": "ordinary",
+      "gold": [
+        "test-d05:c1"
+      ]
+    },
+    {
+      "id": "test-q016",
+      "question": "陶瓷展品装箱使用什么纸？",
+      "category": "ordinary",
+      "gold": [
+        "test-d06:c1"
+      ]
+    },
+    {
+      "id": "test-q017",
+      "question": "运输展品多久记一次湿度？",
+      "category": "ordinary",
+      "gold": [
+        "test-d06:c2"
+      ]
+    },
+    {
+      "id": "test-q018",
+      "question": "展品到馆后多久拆箱？",
+      "category": "ordinary",
+      "gold": [
+        "test-d06:c2"
+      ]
+    },
+    {
+      "id": "test-q019",
+      "question": "B-28 额定流量是多少？",
+      "category": "similar_identifier",
+      "gold": [
+        "test-d07:c1"
+      ]
+    },
+    {
+      "id": "test-q020",
+      "question": "B-28 更换密封圈后检查多久？",
+      "category": "similar_identifier",
+      "gold": [
+        "test-d07:c2"
+      ]
+    },
+    {
+      "id": "test-q021",
+      "question": "B-28 巡检间隔多长？",
+      "category": "similar_identifier",
+      "gold": [
+        "test-d07:c1"
+      ]
+    },
+    {
+      "id": "test-q022",
+      "question": "B-280 每小时额定流量多少？",
+      "category": "similar_identifier",
+      "gold": [
+        "test-d08:c1"
+      ]
+    },
+    {
+      "id": "test-q023",
+      "question": "B-280 密封圈检查要多久？",
+      "category": "similar_identifier",
+      "gold": [
+        "test-d08:c2"
+      ]
+    },
+    {
+      "id": "test-q024",
+      "question": "B-280 密封圈更换后的检查记录交给谁审核？",
+      "category": "similar_identifier",
+      "gold": [
+        "test-d08:c2"
+      ]
+    },
+    {
+      "id": "test-q025",
+      "question": "送餐志愿者哪几天集合？",
+      "category": "ordinary",
+      "gold": [
+        "test-d09:c1"
+      ]
+    },
+    {
+      "id": "test-q026",
+      "question": "临时缺席应该联系谁？",
+      "category": "ordinary",
+      "gold": [
+        "test-d09:c2"
+      ]
+    },
+    {
+      "id": "test-q027",
+      "question": "邻里送餐集合地点在哪？",
+      "category": "ordinary",
+      "gold": [
+        "test-d09:c1"
+      ]
+    },
+    {
+      "id": "test-q028",
+      "question": "夏季屋顶花园何时滴灌？",
+      "category": "ordinary",
+      "gold": [
+        "test-d10:c1"
+      ]
+    },
+    {
+      "id": "test-q029",
+      "question": "雨天自动灌溉是否开启？",
+      "category": "ordinary",
+      "gold": [
+        "test-d10:c1"
+      ]
+    },
+    {
+      "id": "test-q030",
+      "question": "蓄水桶多久清洗一次？",
+      "category": "ordinary",
+      "gold": [
+        "test-d10:c2"
+      ]
+    },
+    {
+      "id": "test-q031",
+      "question": "急救基础课发证需要满足什么？",
+      "category": "ordinary",
+      "gold": [
+        "test-d11:c1"
+      ]
+    },
+    {
+      "id": "test-q032",
+      "question": "现场演练迟到多久算缺考？",
+      "category": "ordinary",
+      "gold": [
+        "test-d11:c2"
+      ]
+    },
+    {
+      "id": "test-q033",
+      "question": "补考由谁安排？",
+      "category": "ordinary",
+      "gold": [
+        "test-d11:c2"
+      ]
+    },
+    {
+      "id": "test-q034",
+      "question": "自行车维修如何预约？",
+      "category": "ordinary",
+      "gold": [
+        "test-d12:c1"
+      ]
+    },
+    {
+      "id": "test-q035",
+      "question": "更换刹车线前谁确认配件费？",
+      "category": "ordinary",
+      "gold": [
+        "test-d12:c2"
+      ]
+    },
+    {
+      "id": "test-q036",
+      "question": "维修完工车辆保管多久？",
+      "category": "ordinary",
+      "gold": [
+        "test-d12:c2"
+      ]
+    },
+    {
+      "id": "test-q037",
+      "question": "观鸟者在湿地应走哪条路？",
+      "category": "ordinary",
+      "gold": [
+        "test-d13:c1"
+      ]
+    },
+    {
+      "id": "test-q038",
+      "question": "借望远镜需要什么证件？",
+      "category": "ordinary",
+      "gold": [
+        "test-d13:c2"
+      ]
+    },
+    {
+      "id": "test-q039",
+      "question": "发现受伤野鸟找谁？",
+      "category": "ordinary",
+      "gold": [
+        "test-d13:c2"
+      ]
+    },
+    {
+      "id": "test-q040",
+      "question": "含花生菜品用什么颜色餐牌？",
+      "category": "ordinary",
+      "gold": [
+        "test-d14:c1"
+      ]
+    },
+    {
+      "id": "test-q041",
+      "question": "过敏原清单由谁核对？",
+      "category": "ordinary",
+      "gold": [
+        "test-d14:c1"
+      ]
+    },
+    {
+      "id": "test-q042",
+      "question": "顾客从哪里获取配料表？",
+      "category": "ordinary",
+      "gold": [
+        "test-d14:c2"
+      ]
+    },
+    {
+      "id": "test-q043",
+      "question": "B-28 的巡检周期；以及 B-280 的额定流量分别是什么",
+      "category": "cross_document",
+      "gold": [
+        "test-d07:c1",
+        "test-d08:c1"
+      ]
+    },
+    {
+      "id": "test-q044",
+      "question": "想参加观鸟并借望远镜；以及到图书馆续借热门书，需要注意什么",
+      "category": "multi_hop",
+      "gold": [
+        "test-d13:c1",
+        "test-d13:c2",
+        "test-d01:c2"
+      ]
+    },
+    {
+      "id": "test-q045",
+      "question": "展品运输包装用纸；以及冷链食品验收记录由谁签字",
+      "category": "cross_document",
+      "gold": [
+        "test-d06:c1",
+        "test-d02:c2"
+      ]
+    },
+    {
+      "id": "test-q046",
+      "question": "送餐志愿者临时缺席联系谁；以及工坊砂轮机由谁指导",
+      "category": "cross_document",
+      "gold": [
+        "test-d09:c2",
+        "test-d04:c2"
+      ]
+    },
+    {
+      "id": "test-q047",
+      "question": "急救演练补考由谁安排；以及灯塔展馆团体如何预约",
+      "category": "multi_hop",
+      "gold": [
+        "test-d11:c2",
+        "test-d03:c2"
+      ]
+    },
+    {
+      "id": "test-q048",
+      "question": "食堂过敏原清单负责人；以及花园蓄水桶清洗负责人",
+      "category": "multi_hop",
+      "gold": [
+        "test-d14:c1",
+        "test-d10:c2"
+      ]
+    },
+    {
+      "id": "test-q049",
+      "question": "B-281 额定流量是多少？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q050",
+      "question": "B-2800 巡检周期是多少？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q051",
+      "question": "图书馆遗失图书赔偿倍数？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q052",
+      "question": "冷链食品供应商的利润率？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q053",
+      "question": "展馆门票可以抵扣停车吗？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q054",
+      "question": "工坊指导员的私人电话号码？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q055",
+      "question": "渡轮是否有无障碍客舱？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q056",
+      "question": "陶瓷展品拍卖估价是多少？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q057",
+      "question": "送餐服务对象的家庭住址？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q058",
+      "question": "维修刹车线配件的具体品牌？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q059",
+      "question": "织女星距离地球多少公里？",
+      "category": "unanswerable",
+      "gold": []
+    },
+    {
+      "id": "test-q060",
+      "question": "photospheric zephyr anomaly index",
+      "category": "unanswerable",
+      "gold": []
+    }
+  ]
+}

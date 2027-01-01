@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./showcase.css";
+import "./v15.css";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Folio · 知识工作台",

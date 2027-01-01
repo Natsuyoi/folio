@@ -27,15 +27,18 @@ export default function Evidence({
               执行链路 · {turn.steps.length} 步 ·{" "}
               {Math.round(turn.steps.reduce((n, s) => n + s.ms, 0))} ms
             </summary>
-            {turn.steps.map((s) => (
-              <div key={s.stage} className="run-step">
+            {turn.steps.map((s, index) => {
+              const tool = (s as typeof s & { tool?: { tool_name: string; arguments?: unknown; status?: string; result?: unknown; error?: string | null } }).tool;
+              return <div key={s.stage + index} className="run-step">
                 <b>{s.stage}</b>
-                <span style={{ color: s.degraded ? "#a54d18" : "#5243b8" }}>
-                  {s.detail}
-                </span>
-                <span>{s.ms} ms</span>
-              </div>
-            ))}
+                <span>{s.detail} · {s.degraded ? "降级 / 失败" : "完成"} · {s.ms} ms</span>
+                {tool && <div className="step-tool">
+                  <strong>{tool.tool_name} · {tool.status || "状态未提供"}</strong>
+                  <div>输入</div><code>{tool.arguments == null ? "未提供" : JSON.stringify(tool.arguments, null, 2)}</code>
+                  <div>{tool.error ? "错误" : "输出"}</div><code>{tool.error || (tool.result == null ? "未提供" : JSON.stringify(tool.result, null, 2))}</code>
+                </div>}
+              </div>;
+            })}
           </details>
         </section>
       )}
@@ -45,14 +48,14 @@ export default function Evidence({
         </h3>
         {refs.length ? (
           refs.map((r, i) => (
-            <details key={r.id} open={i === 0}>
+            <details key={r.id + "-" + i} open={i === 0}>
               <summary>
                 <b className="refnum">{i + 1}</b> {r.source}
               </summary>
               <small>
                 第 {r.page} 页 · 片段 {r.chunk} ·{" "}
-                {r.channels?.includes("vector") || !r.channels
-                  ? "余弦 " + r.score.toFixed(2)
+                {r.channels?.includes("extractive") ? "原句抽取" : r.channels?.includes("vector") || !r.channels
+                  ? "余弦 " + (r.score || 0).toFixed(2)
                   : "关键词命中"}
                 {r.channels ? " · " + r.channels.join(" + ") : ""}
               </small>
@@ -75,7 +78,7 @@ export default function Evidence({
             <b>↳ {trace.tool_name}</b>
             <small>
               {trace.elapsed_ms === null ? "运行中" : trace.elapsed_ms + " ms"}{" "}
-              · {trace.error || (trace.result ? "查询成功" : "等待结果")}
+              · {trace.error || (trace.result !== null ? "查询成功" : trace.elapsed_ms === null ? "等待结果" : "未返回结果")}
             </small>
             <div>ARGUMENTS</div>
             <code>{JSON.stringify(trace.arguments, null, 2)}</code>

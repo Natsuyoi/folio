@@ -1,102 +1,55 @@
 # Folio · AI 知识工作台
 
-**[在线体验 Folio ↗](https://folio-knowledge-demo.onrender.com)** · 无需注册，点击「免登录体验」即可提问。
+Folio 将文档管理、可追溯检索和流式问答放在同一个工作台：从回答中的编号引用返回原文。界面主要为中文。[在线演示](https://folio-knowledge-demo.onrender.com) · [GitHub](https://github.com/Natsuyoi/folio) · [English](README_EN.md) · [架构与评估](docs/architecture.md) · [部署](docs/deploy.md) · [版本记录](CHANGELOG.md)
 
-[查看检索评估](https://folio-knowledge-demo.onrender.com/evaluation/) · 切换 5 种策略、4 个指标，展开失败样本核对预期和实际排名。固定样本的离线结果不代表生成准确率。更新快照：`python scripts/benchmark.py frontend/lib/benchmark.json`。
+> **V1.5 是当前工作树中的增量实现，不等同于已发布或线上部署。** 高级检索默认关闭；以下离线数字不代表答案正确率。线上演示若可访问，其版本和模型配置可能不同，请勿输入敏感资料。
 
-提问后在「依据与工具」展开执行链路，查看规划、检索、按需执行的只读工具及回答耗时。历史回放读取保存的步骤，不会再次请求模型。
+![首页](docs/home.png)
 
-试问「员工满三年享有多少天带薪年假？」并点击回答中的引用核对原文。演示站只读，休眠后首次打开可能需要等待。请勿输入敏感信息。
+## 已实现与边界
 
-[English](README_EN.md) · [部署与升级](docs/deploy.md) · [架构与评测](docs/architecture.md) · [版本记录](CHANGELOG.md) · [MIT](LICENSE)
+- 上传 PDF（需文本层，无 OCR）、Markdown、TXT，异步索引、预览和检索；支持用户与知识库隔离、原文引用、历史回放和取消。
+- 默认检索使用 BM25、向量、RRF 融合和词法覆盖率/余弦轻量重排；本地哈希向量无需 GPU，但不等于语义向量模型。
+- 普通问答沿用单次工具规划路径。可选 Agent 任务模式采用有界动作—观察状态机，提供检索、清单、统计、原句摘要、字段提取、文档对比和报告七类只读工具；规划失败降级为规则调度。它不是自主无限循环的 Agent，抽取和比较也不是可靠的语义理解。
+- 追问使用规则补全指代和部分数值替换，并非通用多轮理解；证据不足或任务未完成时会提示。引用编号范围或原句来源校验不等于回答事实与引用语义已核验。
+- 监控记录按用户隔离的运行、工具和模型事件，不把提示词、答案、文档正文或密钥写入监控事件；这是独立于会话及工具轨迹的存储，后者可能包含问题、回答和资料片段。Token 只有供应商实际提供且被采集时才有值，缺失不是零。
 
-**从一个问题回到一段原文。** Folio 将文档管理、混合检索、可追溯的 Agent 工具与流式问答放在同一工作台。部署者配置模型，访客无需提供密钥。
+## 高级检索：先评估，再开启
 
-![Folio 首页](docs/home.png)
+`.env.example` 和 Compose 默认 `ADVANCED_RAG=false`，保持旧检索路径；显式设为 `true` 后才启用规则改写、分句多查询、词法重排、相邻块上下文、原句压缩、去重和覆盖率过滤。它们是本地启发式，不是 LLM 查询扩展或神经重排。`RAG_*` 子开关可分别关闭；`RAG_STRUCTURE_SPLIT=false` 默认关闭结构分块，仅影响新解析或显式重建，不会自动重建旧索引。相邻块以各自独立的真实片段 ID、页码与引用编号追加到生成上下文（最多额外 K 条），并不会挤掉原先的排序结果；这不保证模型的回答与引用在语义上相符。结果可能漏证据，应在自己的数据上比较。
 
-## 多文档对比：从方案差异回到原句
+## 实验结果与复现
 
-在本分支的工作台选择「文档对比」，访客默认选中三份虚构采购方案。点击「开始对比」，查看付款条件、交付周期、质保期和违约责任。隐藏相同项后，点击页码定位原文；导出的 Markdown 保留全部字段、页码、片段编号与原句。[示例报告](docs/comparison.md)
+[V1.5 评估](docs/v1.5-evaluation.md)记录一次本机离线运行：dev/test 各 14 份合成文档、28 个块、60 题（48 可答、12 不可答），`local-hash-v1`，K=4。test 上旧/高级策略的 Hit@4 均为 1.000，Recall@4 分别为 1.000/0.976，MRR@4 为 0.990/0.979，NDCG@4 为 0.988/0.967；不可答题返回空集分别为 4/12、6/12。高级策略在该集上减少了部分证据召回，不能据此宣称总体提升。空集率只是检索层拒答代理；原句子串一致性不是语义引用准确率。这项离线评估未运行生成模型；另有本地真实模型单例和 HTTP SSE 耗时，见评估报告。评估数据与标注仍需独立复核，延迟仅为单次本机测量。
 
-![对比工作台](docs/comparison.png)
+```sh
+python -m pip install -r backend/requirements.txt
+python scripts/benchmark_v15.py --output /tmp/folio-v15-results.json
+python -m unittest discover -s backend/tests -v
+```
 
-POST `/api/libraries/{lid}/compare` 接收 2–3 个同库文档 ID、1–6 个字段和可选 assist。服务端校验归属与就绪状态，逐文档检索候选、提取原句，然后按字段比较文字。SSE 返回 plan、step、done，包含片段数和耗时。报告不写入对话历史。
+Windows PowerShell 可将输出路径改为 `$env:TEMP\folio-v15-results.json`；评估创建临时数据库，不使用生产数据。旧的编号匹配实验另见[检索实验](docs/retrieval.md)，不可与 V1.5 指标直接混同。
 
-默认仅本地处理。开启模型辅助会预扣一轮额度，即便所有字段都能本地提取。仅未解决字段需要模型时才发送候选句，每份报告最多一次请求。模型只选原句编号，越界、同一字段有冲突值或超时的结果留空。文字不同不等于语义矛盾，未找到也不等于条款不存在。导出后再切换页面，避免丢失结果。
+## 本机部署和预算
 
-## 一个可以复现的检索错误
-
-当「SYNC-401 同步失败怎么办」与 SYNC-403 手册有更多共同词时，原混合检索会把错误的手册排在第一。进入本分支的「知识库管理 → 检索测试」，点击 **SYNC-401** 对比两组来源，再点 **SYNC-402** 观察未收录时的空结果。可以打开候选片段核对原文。
-
-本地哈希向量、19 份合成文档、38 道测试题：正确文档排第一由 19/28 提升到 26/28；负例空检索由 2/10 提升到 8/10。改进仅针对标识符匹配，不代表通用问答准确率。[复现实验与失败案例](docs/retrieval.md)
-
-## 免费部署临时演示站
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Natsuyoi/folio)
-
-上方按钮用于**部署你自己的副本**，不是访客入口。登录 Render，核对套餐为 Free，通过表单填入 OpenAI 兼容的 `OPENAI_BASE_URL`（含 /v1）、`OPENAI_CHAT_MODEL` 和专用的 `OPENAI_API_KEY`。不要把密钥写进 Git。拿到 HTTPS 地址后可直接分享给访客。
-
-根目录 Dockerfile 将 Next.js 静态导出与 FastAPI 合并为一个服务。演示模式仅支持游客、九份只读资料、检索测试与临时问答；不允许注册、上传或修改文件。向量使用本地哈希，不依赖 GPU。免费实例闲置 15 分钟后会休眠，首次访问可能需要等待。重启、休眠或重新部署都会清空临时数据和计数。默认每个空间 5 轮、全站每日 40 轮，不能代替供应商的消费上限。请使用低额度专用 Key。
-
-下文介绍完整的 Docker Compose 自托管版本，支持持久化数据库、注册和文档管理。
-
-## 一分钟体验
-
-1. 打开已部署的首页，选择「免登录体验」。系统创建独立临时库，内含 Folio 技术手册、RAG 入门、索引笔记、员工手册、两份故障手册与三份采购方案共九份示例，不共享 demo 账号。
-2. 问「Folio 如何检索文档？」。在右侧查看证据、工具参数和耗时，点击引用打开高亮原文。首页互动示例是静态讲解，工作台才发起真实请求。
-3. 问「列出当前知识库有哪些文件」或「统计文档数量」。刷新页面，回看会话与工具轨迹。
-4. 进入「知识库管理 → 检索测试」，对比 BM25、向量和混合检索，观察原文、通道名次、重排分与耗时。测试检索不创建会话。
-5. 访客退出会请求删除当前空间，未退出时凭证 8 小时过期，后台每 15 分钟回收过期空间。要保留资料请先注册；访客内容不会自动转入新账户。
-
-![工作台实测](docs/answer.png)
-
-## 本机启动
-
-需要 Docker Compose v2。在独立目录解压源码或克隆仓库。复制配置模板，在本机填写强随机签名密钥，**不要提交 .env**。
+需要 Docker Compose v2。复制配置并填写独立强随机 `JWT_SECRET`，勿提交 `.env`；模板默认本地哈希，未配置聊天 Key 时使用摘录降级。
 
 ```sh
 cp .env.example .env
 python -c "import secrets; print(secrets.token_urlsafe(48))"
-# 将输出填入 .env 的 JWT_SECRET
+# 将输出填入 .env 的 JWT_SECRET；按需设置模型端点与密钥
 docker compose up -d --build --wait
 docker compose ps
 ```
 
-打开 [本机首页](http://127.0.0.1:8080) · [登录](http://127.0.0.1:8080/?login) · [Swagger](http://127.0.0.1:8080/api/docs) · [健康检查](http://127.0.0.1:8080/api/health)。Windows 可用 PowerShell 的 `Copy-Item .env.example .env`。
+访问 [首页](http://127.0.0.1:8080)、[API 文档](http://127.0.0.1:8080/api/docs)或[健康检查](http://127.0.0.1:8080/api/health)。Windows 可用 `Copy-Item .env.example .env`。公网应保持回环绑定并经 TLS 反向代理，使用全新数据卷、外围限流和供应商侧硬消费上限，备份 SQLite 时包含一致的 WAL 状态；参见[部署说明](docs/deploy.md)。Render 免费演示是临时、只读配置，重启或休眠可能丢失数据及计数；不要复用私有数据卷。
 
-模板使用本地哈希向量，无需 GPU。未配置聊天 Key 时使用原文摘录，不伪装成模型生成。接入 OpenAI 兼容服务时，在部署端设置：
+任务模式默认最多 8 步、90 秒、3 次规划模型调用（可配置并受代码上限约束），还可能有一次回答生成；普通路径和独立对比辅助也有各自调用，向量调用另计。按轮日配额不是 token 或费用预算，游客重开、重启及多次检索等会影响实际消费；即使有本地限制，也必须在供应商处设硬上限。远程聊天服务可收到问题、相关片段、工具结果和必要历史；远程向量服务可收到分块和查询，换向量模型/端点可能触发旧资料重嵌入。仅上传和发送有权处理的数据，不信任上传者时隔离或禁用解析。
 
-```dotenv
-MODEL_PROVIDER=openai
-OPENAI_BASE_URL=https://your-provider.example/v1
-OPENAI_CHAT_MODEL=your-model-id
-OPENAI_API_KEY=
-AGENT_PLANNER=true
-```
+## 追问与简历表达
 
-服务端从环境读取密钥。可关闭规划器以兼容仅支持流式对话的接口。向量服务可独立配置；切换已有实例前请阅读[数据迁移说明](docs/deploy.md)。支持 Ollama。公网演示请使用**全新的数据卷和受限密钥**，不要复制个人工作区。
+可尝试先问「员工满三年享有多少天带薪年假？」，再问「那五年呢？」并核对引用原文；规则不保证所有省略问句都正确。面试中可据实际贡献描述：
 
-## 功能与边界
+> 参与构建基于 FastAPI、SQLite FTS5/sqlite-vec 与 Next.js 的文档问答工作台；实现受限 Agent 工具调度、可选启发式检索和来源追溯，并设计合成数据离线检索评估及消融。评估揭示高级路径存在召回损失，因此默认关闭、保留旧路径；未将离线命中率表述为生成准确率。
 
-- 知识库：用户隔离、批量上传 PDF / Markdown / TXT、SHA-256 查重、分块预览、下载、重建与失败重试。PDF 需要文本层，不提供 OCR。
-- 问答：追问改写、相似度阈值、RRF 融合、轻量重排、编号引用、Markdown、SSE、取消、重新生成和历史回放。引用支持核对，不代表事实核验。
-- Agent：单轮最多一次受控工具规划。支持知识检索、文件清单、只读统计；失败时退回常规检索或摘录。
-- 运维：SQLite WAL、单 API worker、命名卷、UTC 日配额、CI 和独立部署工作流。不是多节点服务。
-- 隐私：远程生成会发送提问、相关片段、工具结果及必要历史；远程向量服务会收到分块和检索问题。只使用获准发送的资料。
-
-![知识库管理](docs/library.png)
-![检索测试](docs/lab.png)
-
-## 开发与测试
-
-```sh
-python -m pip install -r backend/requirements.txt
-python -m unittest discover -s backend/tests -v
-npm ci --prefix frontend
-npm run build --prefix frontend
-npm ci --prefix scripts
-# 设置 BROWSER_EXE 为 Chrome/Chromium 路径，在已启用真实模型的测试实例上执行
-node scripts/v13_browser.mjs
-```
-
-浏览器测试会产生模型调用。账户回归脚本需要私下配置 DEMO_PASSWORD，详见[评测说明](docs/architecture.md)。部署工作流使用受保护的生产环境，不自动发布任何个人数据。
+请按本人实际职责、实际部署与验证情况修改，不将本仓库结果当作个人生产业绩。

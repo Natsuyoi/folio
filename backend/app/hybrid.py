@@ -1,6 +1,8 @@
 """FTS5 and vector candidates are scoped before ranking. Index upgrades retain chunk IDs."""
+import logging
 import re
-from sqlalchemy import select, text
+import time
+from sqlalchemy import or_, select, text
 from .db import DB, Chunk, Document
 
 def terms(s):
@@ -21,21 +23,52 @@ def index_doc(db,did):
     for rid,body in db.execute(text("SELECT rowid,body FROM chunks WHERE doc=:d"),{"d":did}):
         db.execute(text("INSERT INTO folio_fts(rowid,tokens) VALUES(:r,:t)"),dict(r=rid,t=terms(body)))
 
+# Process-local retry deadlines. Restarting resets them; workers do not share them.
+_upgrade_failures = {}
+
 async def upgrade_one(space,embed):
+    columns=(Chunk.id,Chunk.created,Chunk.seq,Chunk.page,Chunk.body,Chunk.vector)
     with DB() as db:
-        doc=db.scalar(select(Document).where(Document.state=="ready",Document.space!=space).limit(1))
+        # SQLite's legacy transaction mode does not begin a transaction for SELECT.
+        # Read the document and its complete chunk set from the same snapshot.
+        db.execute(text("BEGIN"))
+        now=time.monotonic()
+        blocked=[did for (target,did), (_,until) in _upgrade_failures.items()
+                 if target == space and until > now]
+        stmt=select(Document).where(Document.state=="ready",
+                      or_(Document.space!=space,Document.space.is_(None)))
+        if blocked:
+            stmt=stmt.where(Document.id.not_in(blocked))
+        doc=db.scalar(stmt.order_by(Document.created,Document.id).limit(1))
         if not doc:return False
         did=doc.id
-        rows=db.execute(select(Chunk.id,Chunk.body).where(Chunk.doc==did)).all()
+        snapshot=(doc.created,doc.space,doc.count)
+        rows=db.execute(select(*columns).where(Chunk.doc==did).order_by(Chunk.id)).all()
     pairs=[]
-    for i in range(0,len(rows),16):
-        batch=rows[i:i+16]
-        pairs.extend(zip((r.id for r in batch),await embed([r.body for r in batch]),strict=True))
+    try:
+        for i in range(0,len(rows),16):
+            batch=rows[i:i+16]
+            pairs.extend(zip((r.id for r in batch),await embed([r.body for r in batch]),strict=True))
+    except Exception:
+        key=(space,did)
+        failures=min(_upgrade_failures.get(key,(0,0))[0]+1,7)
+        _upgrade_failures[key]=(failures,time.monotonic()+min(300,5*2**(failures-1)))
+        # No raw provider exception or document text in logs.
+        logging.getLogger("folio").warning("embedding upgrade deferred")
+        return True
+    _upgrade_failures.pop((space,did),None)
     with DB.begin() as db:
+        # Lock out writers before checking; the check and every update are atomic.
+        db.execute(text("BEGIN IMMEDIATE"))
         doc=db.get(Document,did)
-        if doc and doc.state=="ready":
-            for cid,v in pairs: db.execute(text("UPDATE chunks SET vector=:v WHERE id=:id"),dict(v=v,id=cid))
-            doc.space=space
+        if not doc or doc.state!="ready" or (doc.created,doc.space,doc.count)!=snapshot:
+            return True
+        current=db.execute(select(*columns).where(Chunk.doc==did).order_by(Chunk.id)).all()
+        if current!=rows:
+            return True
+        for cid,v in pairs:
+            db.execute(text("UPDATE chunks SET vector=:v WHERE id=:id AND doc=:d"),dict(v=v,id=cid,d=did))
+        doc.space=space
     return True
 
 _CODE = re.compile(r"(?<![a-z0-9_-])[a-z][a-z0-9]*-[0-9]+(?:-[a-z0-9]+)*(?![a-z0-9_-])", re.I | re.ASCII)
@@ -45,11 +78,26 @@ def identifiers(value):
     return set(_CODE.findall(value.lower()))
 
 
-def ranked(owner,lib,query,vector,space,k,floor,mode="hybrid",*,strict=False):
+def ranked(owner,lib,query,vector,space,k,floor,mode="hybrid",*,strict=False,
+           document_ids=None, page_min=None, page_max=None):
     cols="c.id,c.doc,d.name,c.seq,c.page,c.body"
     joins=" FROM chunks c JOIN documents d ON d.id=c.doc JOIN libraries l ON l.id=d.library "
     where=" WHERE l.owner=:o AND l.id=:l AND d.count>0 "
     args=dict(o=owner,l=lib,n=k*4,v=vector,space=space)
+    if document_ids is not None:
+        if not document_ids:
+            return []
+        placeholders = []
+        for i, did in enumerate(document_ids):
+            args[f"doc{i}"] = did
+            placeholders.append(f":doc{i}")
+        where += " AND c.doc IN (" + ",".join(placeholders) + ") "
+    if page_min is not None:
+        where += " AND c.page>=:page_min "
+        args["page_min"] = page_min
+    if page_max is not None:
+        where += " AND c.page<=:page_max "
+        args["page_max"] = page_max
     hits={}
     def merge(rows,channel):
         for rank,r in enumerate(rows,1):

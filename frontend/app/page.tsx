@@ -31,6 +31,18 @@ const modes: Record<string, string> = {
 };
 export default function Home() {
   const [login, openLogin] = useState(false);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const enabled = localStorage.getItem("folio-theme") === "dark";
+    setDark(enabled);
+    document.documentElement.dataset.theme = enabled ? "dark" : "light";
+  }, []);
+  function toggleTheme() {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    localStorage.setItem("folio-theme", next ? "dark" : "light");
+  }
   const [auth, A] = useState<Auth | null>(null),
     [loaded, L] = useState(false),
     [reg, R] = useState(false),
@@ -61,6 +73,8 @@ export default function Home() {
     return (
       <Desk
         auth={auth}
+        dark={dark}
+        toggleTheme={toggleTheme}
         logout={() => {
           if (auth.guest)
             void request("/auth/guest", auth.token, {
@@ -194,7 +208,7 @@ export default function Home() {
     </main>
   );
 }
-function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
+function Desk({ auth, logout, dark, toggleTheme }: { auth: Auth; logout: () => void; dark: boolean; toggleTheme: () => void }) {
   const token = auth.token,
     [libs, setLibs] = useState<Lib[]>([]),
     [lid, sel] = useState(""),
@@ -205,6 +219,7 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
     [focus, F] = useState(""),
     [question, Q] = useState(""),
     [tool, Tool] = useState(false),
+    [agentMode, setAgentMode] = useState(false),
     [busy, B] = useState(false),
     [notice, N] = useState(""),
     [dialog, G] = useState(""),
@@ -399,7 +414,7 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
       }
       U((prev) => [...prev, tmp]);
       const resp = await request("/threads/" + id + "/stream", token, {
-        ...post({ question: q, use_tool: tool, retry_of: retryOf }),
+        ...post({ question: q, use_tool: tool, retry_of: retryOf, agent_mode: agentMode }),
         signal: abort.signal,
       });
       await consume(resp, (e, d) => {
@@ -469,7 +484,11 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
             {l.name}
           </button>
         ))}
+        <button className={"navitem " + (!agentMode ? "chosen" : "")} disabled={busy} onClick={()=>setAgentMode(false)}>AI 对话</button>
+        <button className={"navitem " + (agentMode ? "chosen" : "")} disabled={busy} onClick={()=>setAgentMode(true)}>智能体任务 <small>V1.5</small></button>
         <button className="navitem" disabled={busy} onClick={()=>location.assign("/evaluation/")}>检索评估　↗</button>
+        <button className="navitem" disabled={busy} onClick={()=>location.assign("/monitoring/")}>运行监控　↗</button>
+        <button className="theme-toggle" onClick={toggleTheme} aria-pressed={dark}>{dark ? "☀ 切换浅色" : "☾ 切换深色"}</button>
         <button className="navitem" disabled={busy||!lid} onClick={()=>location.assign("/libraries?tab=compare&library="+lid)}>文档对比　↗</button>
         <div className="rail-label mt-7">会话历史</div>
         {threads.length ? (
@@ -519,7 +538,7 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
               <div>
                 <div className="eyebrow">FOLIO　 /　 WORKSPACE</div>
                 <h1>
-                  知识问答<span>.</span>
+                  {agentMode ? "智能体任务" : "知识问答"}<span>.</span>
                 </h1>
                 <p>{runtime || "从文档出发，追溯每一条回答。"}</p>
               </div>
@@ -679,6 +698,9 @@ function Desk({ auth, logout }: { auth: Auth; logout: () => void }) {
                   }}
                 />
                 <div>
+                  <label>
+                    <input type="checkbox" checked={agentMode} disabled={busy} onChange={(e)=>setAgentMode(e.target.checked)} /> 多步骤任务
+                  </label>
                   <label>
                     <input
                       type="checkbox"

@@ -3,7 +3,7 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 import os
 from fastapi import APIRouter, Depends, HTTPException, Request
-from sqlalchemy import delete, text
+from sqlalchemy import delete, select, text
 from . import security, hybrid
 from .db import Base, DB, User, Library, Document, DocumentJob, Chunk, uid, Mapped, mapped_column
 
@@ -53,7 +53,10 @@ async def sweep():
     while True:
         now = datetime.now(timezone.utc)
         with DB.begin() as db:
-            db.execute(delete(User).where(User.id.like("g-%"), User.created < (now-timedelta(hours=8)).isoformat()))
+            from .observability import RunEvent
+            expired = select(User.id).where(User.id.like("g-%"), User.created < (now-timedelta(hours=8)).isoformat())
+            db.execute(delete(RunEvent).where(RunEvent.owner.in_(expired)))
+            db.execute(delete(User).where(User.id.in_(expired)))
             db.execute(delete(Budget).where(Budget.key < now.date().isoformat()))
         await asyncio.sleep(900)
 
@@ -88,5 +91,7 @@ def enter(req:Request):
 def leave(owner:str=Depends(security.user_id)):
     if not guest(owner):
         raise HTTPException(403, "仅允许清理当前游客空间。")
+    from .observability import RunEvent
     with DB.begin() as db:
+        db.execute(delete(RunEvent).where(RunEvent.owner==owner))
         db.execute(delete(User).where(User.id==owner))

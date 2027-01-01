@@ -11,6 +11,22 @@ class Retrieval(unittest.TestCase):
         self.assertEqual(ids("型号CX-20、cx-200、CX-20-Pro"), {"cx-20", "cx-200", "cx-20-pro"})
         self.assertEqual(ids("2026-12-24 HTTP 401 中文问题"), set())
 
+    def test_legacy_page_filter_remains_unbounded(self):
+        from app.db import DB, Library, Document, Chunk
+        from sqlalchemy import select
+        with TestClient(app) as c:
+            guest = c.post("/api/auth/guest").json()
+            headers = {"Authorization": "Bearer " + guest["token"]}
+            lid = c.get("/api/libraries", headers=headers).json()[0]["id"]
+            with DB.begin() as db:
+                owner = db.get(Library, lid).owner
+                doc = db.scalar(select(Document).where(Document.library == lid, Document.name.like("%Folio%")))
+                chunk = db.scalar(select(Chunk).where(Chunk.doc == doc.id))
+                chunk.page = 121
+            results = rag.retrieve(owner, lid, "Folio", None, 4, .17)[0]
+            self.assertTrue(any(r["page"] == 121 for r in results))
+            c.delete("/api/auth/guest", headers=headers)
+
     def test_guard_and_trace(self):
         with TestClient(app) as c:
             guest = c.post("/api/auth/guest").json()

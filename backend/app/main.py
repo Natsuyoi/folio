@@ -15,7 +15,7 @@ from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarHTTP
 
 from .streaming import managed_stream, active
-from . import agent, rag, security, documents, showcase, compare
+from . import agent, rag, security, documents, showcase, compare, observability
 from .db import Base, DB, Chunk, Document, Library, Thread, Turn, TurnRun, User, engine
 from .security import user_id
 
@@ -41,6 +41,7 @@ async def lifespan(_app):
     with engine.connect() as c:
         c.exec_driver_sql("PRAGMA journal_mode=WAL")
     Base.metadata.create_all(engine)
+    observability.initialize()
     rag.hybrid.initialize()
     with DB.begin() as db:
         db.execute(update(Document).where(Document.state=="processing").values(state="pending"))
@@ -59,7 +60,8 @@ async def lifespan(_app):
             await task
         engine.dispose()
 
-app = FastAPI(version="1.3.0",title="Folio · Knowledge API", lifespan=lifespan, docs_url="/api/docs",openapi_url="/api/openapi.json", redoc_url=None)
+app = FastAPI(version="1.5.0-dev",title="Folio · Knowledge API", lifespan=lifespan, docs_url="/api/docs",openapi_url="/api/openapi.json", redoc_url=None)
+app.include_router(observability.router)
 app.include_router(compare.router)
 app.include_router(documents.router)
 app.include_router(showcase.router)
@@ -107,6 +109,7 @@ class Ask(BaseModel):
     retry_of: str | None = Field(default=None,max_length=32)
     question: str = Field(min_length=1,max_length=3000)
     use_tool: bool = False
+    agent_mode: bool = False
     @field_validator("question")
     @classmethod
     def clean(cls,v):
@@ -243,7 +246,7 @@ async def stream(tid:str,form:Ask,owner:str=Depends(user_id)):
         showcase.charge_turn(db,owner)
         turn=Turn(thread=tid,question=form.question); db.add(turn); db.flush()
         turn_id,lib=turn.id,t.library
-    return StreamingResponse(managed_stream(turn_id,owner,lib,form.question,form.use_tool,history),
+    return StreamingResponse(managed_stream(turn_id,owner,lib,form.question,form.use_tool,history,agent_mode=form.agent_mode),
                              media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
 
 @app.post("/api/turns/{turn_id}/stop")

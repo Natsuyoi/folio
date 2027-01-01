@@ -16,10 +16,14 @@ jobs:
       - run: python scripts/benchmark.py retrieval.json
       - name: Check evaluation snapshot
         run: python -c "import json; assert json.load(open('retrieval.json')) == json.load(open('frontend/lib/benchmark.json'))"
+      - name: Run V1.5 retrieval evaluation
+        run: python scripts/benchmark_v15.py --output retrieval-v15.json
       - uses: actions/upload-artifact@v4
         with:
           name: retrieval-comparison
-          path: retrieval.json
+          path: |
+            retrieval.json
+            retrieval-v15.json
       - run: npm ci --prefix frontend && npm run build --prefix frontend
       - run: npm run build --prefix frontend
         env:
